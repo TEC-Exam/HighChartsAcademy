@@ -58,6 +58,8 @@ This project is currently in the early development phase.
 - `docs/` - Technical documentation
 - `README.md` - Project overview and setup instructions
 
+See `frontend/README.md` and `backend/README.md` for details about each part.
+
 ## Getting Started
 
 ### Prerequisites
