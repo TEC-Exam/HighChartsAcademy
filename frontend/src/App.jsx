@@ -1,4 +1,3 @@
-import "./App.css";
 import CourseCatalogue from "./pages/CourseCatalogue";
 
 function App() {
