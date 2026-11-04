@@ -16,3 +16,7 @@ dist/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local database
+backend/data/*.db
+.env
