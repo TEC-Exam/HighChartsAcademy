@@ -1,34 +1,39 @@
 import { useEffect, useState } from "react";
 import { getCourses } from "../services/api";
 import CourseCard from "../components/CourseCard";
+import "./CourseCatalogue.css";
 
 function CourseCatalogue() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     getCourses()
       .then((data) => setCourses(data))
-      .catch(() => setError("Could not load courses."))
+      .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
   return (
     <main className="academy">
       <h1>Highcharts Academy</h1>
-      <p>Explore our courses and start learning.</p>
 
-      <h2>Available Courses</h2>
+      {loading && <p className="status-message">Loading courses…</p>}
 
-      {loading && <p>Loading courses...</p>}
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className="status-message status-message--error" role="alert">
+          Could not load courses.
+        </p>
+      )}
 
-      <div className="course-grid">
-        {courses.map((course) => (
-          <CourseCard key={course.id} course={course} />
-        ))}
-      </div>
+      {!loading && !error && (
+        <section className="course-grid" aria-label="Courses">
+          {courses.map((course) => (
+            <CourseCard key={course.id} course={course} />
+          ))}
+        </section>
+      )}
     </main>
   );
 }
