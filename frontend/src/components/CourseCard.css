@@ -1,9 +1,9 @@
-/* Course card component */
+/* Course card – matches the "Course Card" component in Figma */
 
 .course-card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
+  gap: var(--space-24);
   height: 100%;
   padding: var(--space-24);
   background: var(--color-background-surface);
@@ -17,32 +17,29 @@
   box-shadow: var(--elevation-2);
 }
 
+.course-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  flex: 1; /* pushes the button to the bottom so all cards line up */
+}
+
 .course-card__title {
   margin: 0;
 }
 
-.course-card__description {
+.course-card__details {
   margin: 0;
   font: var(--font-body-small);
   color: var(--color-text-secondary);
 }
 
-.course-card__meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto; /* pushes meta to the bottom so all cards line up */
-  font: var(--font-label);
-  color: var(--color-text-muted);
+.course-card__description {
+  margin: 0;
+  color: var(--color-text-secondary);
 }
 
-.course-card__level {
-  padding: var(--space-4) var(--space-12);
-  border-radius: var(--radius-full);
-  font: var(--font-caption);
-  color: var(--color-text-on-accent);
+.course-card .button {
+  width: 100%;
 }
-
-.course-card__level--beginner     { background: var(--color-mint-100); }
-.course-card__level--intermediate { background: var(--color-yellow-100); }
-.course-card__level--advanced     { background: var(--color-lilac-100); }
