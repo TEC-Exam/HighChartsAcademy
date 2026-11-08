@@ -146,3 +146,41 @@ See `docs/architecture.md` for further details.
 Developed by a team of three students, Maja, Adele & Sara.
 ```
 
+
+## Contributing
+
+We are three people working in the same repository, so we follow these rules to keep `main` working at all times.
+
+### Workflow
+1. Update `main` before you start: `git checkout main` and `git pull`
+2. Create a new branch for each change: `git checkout -b <type>/<short-name>`
+3. Commit small, focused changes
+4. Push the branch and open a pull request (PR) into `main`
+5. **Another group member reviews and approves the PR before it is merged. Nobody merges their own PR without approval.**
+6. Delete the branch after merging
+
+GitHub cannot enforce branch protection on a private repository in a free organization, so the review rule is an agreement within the group.
+
+### Branch names
+| Prefix | Use for | Example |
+| --- | --- | --- |
+| `feature/` | New functionality | `feature/search-and-filter` |
+| `fix/` | Bug fixes | `fix/card-height` |
+| `docs/` | Documentation | `docs/decisions` |
+| `refactor/` | Restructuring without new behaviour | `refactor/structure-and-docs` |
+
+### Commit messages
+- Written in English, in the imperative: *Add*, *Fix*, *Update*, *Remove*
+- Describe what the change does, in under about 70 characters
+- Example: `Add page intro, level tags and course card button from Figma components`
+
+### Pull requests
+- Explain **what** changed and **how to test it**
+- The reviewer runs the project locally (see Getting started) and checks that it still works
+- Keep PRs small so they are quick to review
+
+### Code style
+- Use the design tokens in `frontend/src/styles/tokens.css` for colours, spacing, radius and typography. No hard-coded colours.
+- One CSS file per component or page, next to the component
+- Component names in code match the component names in Figma (e.g. `CourseCard`, `LevelTag`)
+- All SQL queries use parameters (`?`), never string concatenation
