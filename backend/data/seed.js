@@ -7,11 +7,12 @@ const sampleCourses = [
     level: "Beginner",
     topic: "Data visualization",
     duration: "1h 30m",
+    // Modules and lessons match the Course Details frame in Figma
     modules: [
-      { title: "Getting started", lessons: ["What is Highcharts?", "Setting up your project"] },
-      { title: "Your first chart", lessons: ["Creating a column chart", "Adding a title and axes"] },
-      { title: "Series and data", lessons: ["Working with series", "Formatting data"] },
-      { title: "Interactivity basics", lessons: ["Tooltips", "Legends and labels"] },
+      { title: "Introduction to Highcharts", lessons: ["Welcome to Highcharts", "Your First Chart", "Anatomy of a Chart"] },
+      { title: "Chart Types & Configuration", lessons: ["Choosing a Chart Type", "Configuring Axes and Series", "Exercise: Add a Second Series"] },
+      { title: "Styling & Theming", lessons: ["Styling Your Chart", "Working with Themes", "Exercise: Apply a Theme"] },
+      { title: "Interactivity & Events", lessons: ["Tooltips and Legends", "Handling Chart Events", "Exercise: Make It Interactive"] },
     ],
   },
   {
