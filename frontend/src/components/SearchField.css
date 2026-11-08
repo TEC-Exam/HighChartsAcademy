@@ -1,0 +1,70 @@
+/* Search field – matches "Search Field" in Figma */
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 52px;
+  padding: 0 var(--space-16);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* Focused state: 2px focus ring around the whole field */
+.search-field:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
+}
+
+.search-field__icon,
+.search-field__clear svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.search-field__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-12) 0;
+  border: 0;
+  background: transparent;
+  font: var(--font-body);
+  color: var(--color-text-primary);
+}
+
+.search-field__input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* The field itself shows the focus ring, so the input does not need one */
+.search-field__input:focus-visible {
+  outline: none;
+}
+
+/* Hide the browser's own clear button – we have our own */
+.search-field__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-field__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+.search-field__clear:hover {
+  background: var(--color-background-subtle);
+}
