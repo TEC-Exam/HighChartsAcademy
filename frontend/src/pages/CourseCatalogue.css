@@ -45,3 +45,17 @@
   border: 1px solid var(--color-feedback-error-border);
   border-radius: var(--radius-md);
 }
+
+/* Search field on top, filters in a wrapping row underneath (16px apart, like Figma) */
+.search-and-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}

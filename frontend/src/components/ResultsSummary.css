@@ -1,0 +1,20 @@
+/* Results summary – matches "Results Summary" in Figma */
+
+.results-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.results-summary__count {
+  margin: 0;
+  font: var(--font-label);
+  color: var(--color-text-primary);
+}
+
+.results-summary__scope {
+  margin: 0;
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
