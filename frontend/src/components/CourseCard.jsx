@@ -1,16 +1,21 @@
+import LevelTag from "./LevelTag";
+import Button from "./Button";
 import "./CourseCard.css";
 
 function CourseCard({ course }) {
-  const levelClass = `course-card__level course-card__level--${course.level.toLowerCase()}`;
-
   return (
     <article className="course-card">
-      <h3 className="course-card__title">{course.title}</h3>
-      <p className="course-card__description">{course.description}</p>
-      <div className="course-card__meta">
-        <span className={levelClass}>{course.level}</span>
-        <span>{course.duration}</span>
+      <div className="course-card__body">
+        <LevelTag level={course.level} />
+        <h3 className="course-card__title">{course.title}</h3>
+        <p className="course-card__details">
+          {course.level} · {course.duration}
+        </p>
+        <p className="course-card__description">{course.description}</p>
       </div>
+      <Button href={`/courses/${course.id}`} aria-label={`View course: ${course.title}`}>
+        View Course
+      </Button>
     </article>
   );
 }

@@ -1,0 +1,23 @@
+/* Page intro – matches the "Page Intro" component in Figma */
+
+.page-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.page-intro__eyebrow {
+  margin: 0;
+  font: var(--font-label);
+  color: var(--color-text-link);
+  text-transform: uppercase;
+}
+
+.page-intro__heading {
+  margin: 0;
+}
+
+.page-intro__text {
+  margin: 0;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,13 @@
+/* Level tag – matches the "Level Tag" component in Figma */
+
+.level-tag {
+  display: inline-block;
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-full);
+  font: var(--font-label);
+  color: var(--color-text-on-accent);
+}
+
+.level-tag--beginner     { background: var(--color-mint-100); }
+.level-tag--intermediate { background: var(--color-yellow-100); }
+.level-tag--advanced     { background: var(--color-lilac-100); }

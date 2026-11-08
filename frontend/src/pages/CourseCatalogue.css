@@ -1,9 +1,12 @@
-/* Layout for the course catalogue page */
+/* Layout for the course catalogue page – margins match the Figma frames */
 
 .academy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--space-48) var(--space-24);
+  padding: var(--space-48) var(--space-16);
 }
 
 .course-grid {
@@ -12,8 +15,12 @@
   gap: var(--space-24);
 }
 
-/* Tablet: 2 columns */
+/* Tablet: 2 columns, 32px margins */
 @media (min-width: 640px) {
+  .academy {
+    padding-inline: var(--space-32);
+  }
+
   .course-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -27,6 +34,7 @@
 }
 
 .status-message {
+  margin: 0;
   color: var(--color-text-secondary);
 }
 
