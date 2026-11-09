@@ -1,0 +1,156 @@
+/* Header – matches "Academy Header" and "Main Navigation" in Figma */
+
+.header {
+  background: var(--color-background-surface);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-16) 0;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding-bottom: var(--space-16);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.header__mark {
+  width: 26px;
+  height: 28px;
+  fill: var(--color-action-primary);
+}
+
+.header__wordmark {
+  display: flex;
+  flex-direction: column;
+}
+
+.header__name {
+  font: 400 19px/24px var(--font-family-base);
+}
+
+.header__name strong {
+  font-weight: 700;
+}
+
+.header__by {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}
+
+.header__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-16);
+  border-radius: var(--radius-full);
+  background: var(--color-background-brand-subtle);
+  color: var(--color-text-link);
+  font: var(--font-label);
+}
+
+/* Mobile and tablet: the menu gets its own row under the logo (Tablet Nav / Mobile Nav) */
+.header__nav {
+  order: 3;
+  width: 100%;
+  border-top: 1px solid var(--color-border-default);
+}
+
+.header__nav-list {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 2px solid transparent;
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.header__nav-link:hover {
+  color: var(--color-text-primary);
+}
+
+/* Active page: purple text and underline (Navigation Item, State=Active) */
+.header__nav-link[aria-current="page"] {
+  border-bottom-color: var(--color-action-primary);
+  color: var(--color-text-link);
+}
+
+@media (min-width: 640px) {
+  .header__inner {
+    padding-inline: var(--space-32);
+  }
+}
+
+/* Desktop: logo – menu – avatar on one row (Desktop Nav) */
+@media (min-width: 1024px) {
+  .header__inner {
+    flex-wrap: nowrap;
+    min-height: 88px;
+    padding-block: 0;
+  }
+
+  .header__logo,
+  .header__avatar {
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .header__nav {
+    order: 0;
+    width: auto;
+    border-top: 0;
+  }
+
+  .header__nav-list {
+    gap: var(--space-32);
+  }
+
+  .header__nav-link {
+    min-height: 88px;
+    font: var(--font-body);
+  }
+}
+
+/* Skip link: hidden until it gets keyboard focus (WCAG 2.4.1) */
+.skip-link {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 10;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+  font: var(--font-label);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* The skip link moves focus here; no focus ring needed on the whole page */
+#main-content:focus {
+  outline: none;
+}
