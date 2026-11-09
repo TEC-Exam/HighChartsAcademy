@@ -1,9 +1,10 @@
 .login-page {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  box-sizing: border-box;
   padding: 24px;
-  background: #f5f7fa;
+  background: var(--color-background-default, #f5f7fa);
 }
 
 .login-card {
