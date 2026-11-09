@@ -1,0 +1,10 @@
+/* Fact tag – same pill shape as LevelTag */
+
+.fact-tag {
+  display: inline-block;
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-full);
+  font: var(--font-label);
+  background: var(--color-background-brand-subtle);
+  color: var(--color-text-link);
+}
