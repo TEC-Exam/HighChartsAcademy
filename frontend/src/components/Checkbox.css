@@ -1,0 +1,21 @@
+/* Checkbox – matches "Checkbox" in Figma */
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.checkbox__input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--color-action-primary);
+  cursor: pointer;
+}
+
+.checkbox__label {
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
