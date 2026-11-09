@@ -4,6 +4,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-8);
   min-height: 48px;
   padding: var(--space-12) var(--space-24);
   border: 1px solid transparent;
@@ -35,4 +36,14 @@
 
 .button--secondary:hover {
   background: var(--color-background-subtle);
+}
+
+.button__icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
