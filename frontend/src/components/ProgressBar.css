@@ -1,0 +1,32 @@
+/* Progress bar – uses the progress tokens from Figma */
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.progress__labels {
+  display: flex;
+  justify-content: space-between;
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
+
+.progress__percent {
+  color: var(--color-text-link);
+}
+
+.progress__track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-progress-track);
+}
+
+.progress__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-progress-fill);
+  transition: width var(--motion-base) ease;
+}

@@ -51,3 +51,18 @@
   flex-direction: column;
   gap: var(--space-12);
 }
+
+/* Success message after enrolling or leaving */
+.status-message--success {
+  padding: var(--space-12) var(--space-16);
+  color: var(--color-feedback-success-text);
+  background: var(--color-feedback-success-bg);
+  border: 1px solid var(--color-feedback-success-border);
+  border-radius: var(--radius-md);
+}
+
+/* Disabled buttons while saving */
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

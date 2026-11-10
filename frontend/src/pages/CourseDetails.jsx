@@ -1,16 +1,23 @@
 import { useEffect, useState } from "react";
-import { getCourse } from "../services/api";
+import { getCourse, enrollInCourse, leaveCourse } from "../services/api";
 import Breadcrumb from "../components/Breadcrumb";
 import LevelTag from "../components/LevelTag";
 import FactTag from "../components/FactTag";
 import Button from "../components/Button";
 import ModuleAccordion from "../components/ModuleAccordion";
+import NextLessonCard from "../components/NextLessonCard";
 import CtaBanner from "../components/CtaBanner";
 import "./CourseDetails.css";
 
+/*
+ * Course details – before enrolling it matches "Course Details" in Figma,
+ * after enrolling it becomes the "Enrolled Course Overview" (same URL).
+ */
 function CourseDetails({ courseId }) {
   const [course, setCourse] = useState(null);
   const [status, setStatus] = useState("loading"); // "loading" | "ready" | "not-found" | "error"
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState(null); // { type: "success" | "error", text }
 
   useEffect(() => {
     getCourse(courseId)
@@ -25,6 +32,39 @@ function CourseDetails({ courseId }) {
       })
       .catch(() => setStatus("error"));
   }, [courseId]);
+
+  async function handleEnroll() {
+    setSaving(true);
+    setMessage(null);
+    try {
+      await enrollInCourse(course.id);
+      setCourse({ ...course, enrolled: true });
+      setMessage({ type: "success", text: `You're enrolled in ${course.title}. Have fun learning!` });
+    } catch {
+      setMessage({ type: "error", text: "Could not enroll you in the course. Please try again." });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleLeave() {
+    const confirmed = window.confirm(
+      `Leave ${course.title}? Your progress in this course will be deleted.`
+    );
+    if (!confirmed) return;
+
+    setSaving(true);
+    setMessage(null);
+    try {
+      await leaveCourse(course.id);
+      setCourse({ ...course, enrolled: false });
+      setMessage({ type: "success", text: `You have left ${course.title}.` });
+    } catch {
+      setMessage({ type: "error", text: "Could not leave the course. Please try again." });
+    } finally {
+      setSaving(false);
+    }
+  }
 
   if (status === "loading") {
     return (
@@ -50,6 +90,8 @@ function CourseDetails({ courseId }) {
 
   const lessonCount = course.modules.reduce((sum, module) => sum + module.lessons.length, 0);
   const moduleLabel = course.modules.length === 1 ? "module" : "modules";
+  const firstModule = course.modules[0];
+  const firstLesson = firstModule?.lessons[0];
 
   return (
     <main className="academy">
@@ -59,6 +101,7 @@ function CourseDetails({ courseId }) {
         <h1 className="course-overview__title">{course.title}</h1>
 
         <div className="course-overview__facts">
+          {course.enrolled && <FactTag tone="success">Enrolled</FactTag>}
           <LevelTag level={course.level} />
           <FactTag>{course.duration}</FactTag>
           <FactTag>
@@ -69,9 +112,35 @@ function CourseDetails({ courseId }) {
 
         <p className="course-overview__description">{course.description}</p>
 
-        <Button showIcon>Enroll in course</Button>
-        <p className="course-overview__note">Free · Self-paced · Learn at your own pace</p>
+        {!course.enrolled && (
+          <>
+            <Button showIcon onClick={handleEnroll} disabled={saving}>
+              {saving ? "Enrolling…" : "Enroll in course"}
+            </Button>
+            <p className="course-overview__note">Free · Self-paced · Learn at your own pace</p>
+          </>
+        )}
       </section>
+
+      {/* role="status" makes screen readers announce the message (WCAG 4.1.3) */}
+      <div role="status" aria-live="polite">
+        {message && (
+          <p className={`status-message status-message--${message.type}`}>{message.text}</p>
+        )}
+      </div>
+
+      {course.enrolled && firstLesson && (
+        <NextLessonCard
+          courseId={course.id}
+          lesson={firstLesson}
+          moduleNumber={1}
+          moduleTitle={firstModule.title}
+          completed={0}
+          total={lessonCount}
+          onLeave={handleLeave}
+          leaving={saving}
+        />
+      )}
 
       <section className="course-content" aria-labelledby="content-heading">
         <h2 id="content-heading" className="course-content__title">
@@ -92,12 +161,16 @@ function CourseDetails({ courseId }) {
         </div>
       </section>
 
-      <CtaBanner
-        title="Ready to start learning?"
-        text="Start with a gentle introduction, then put every new concept into practice."
-      >
-        <Button>Enroll in course</Button>
-      </CtaBanner>
+      {!course.enrolled && (
+        <CtaBanner
+          title="Ready to start learning?"
+          text="Start with a gentle introduction, then put every new concept into practice."
+        >
+          <Button onClick={handleEnroll} disabled={saving}>
+            Enroll in course
+          </Button>
+        </CtaBanner>
+      )}
     </main>
   );
 }
