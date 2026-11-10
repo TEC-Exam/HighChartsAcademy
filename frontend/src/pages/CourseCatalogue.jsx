@@ -1,39 +1,39 @@
 import { useEffect, useMemo, useState } from "react";
 import { getCourses } from "../services/api";
 import PageIntro from "../components/PageIntro";
+import RecommendationBanner from "../components/RecommendationBanner";
 import SearchField from "../components/SearchField";
 import FilterSelect from "../components/FilterSelect";
+import SortSelect from "../components/SortSelect";
 import Button from "../components/Button";
 import ResultsSummary from "../components/ResultsSummary";
 import CourseCard from "../components/CourseCard";
 import EmptyState from "../components/EmptyState";
+import {
+  DURATION_OPTIONS,
+  LEVEL_OPTIONS,
+  SORT_OPTIONS,
+  matchesFilters,
+  sortCourses,
+  toTitleCase,
+  topicOptions,
+} from "../utils/courseFilters";
 import "./CourseCatalogue.css";
 
-const LEVEL_OPTIONS = [
-  { value: "Beginner", label: "Beginner" },
-  { value: "Intermediate", label: "Intermediate" },
-  { value: "Advanced", label: "Advanced" },
-];
+const NO_FILTERS = { query: "", topic: "", level: "", duration: "" };
 
-/* Returns true when the course matches the search text and the chosen level. */
-function matchesFilters(course, query, level) {
-  const search = query.trim().toLowerCase();
-  const text = `${course.title} ${course.description} ${course.topic}`.toLowerCase();
-
-  const matchesSearch = search === "" || text.includes(search);
-  const matchesLevel = level === "" || course.level === level;
-
-  return matchesSearch && matchesLevel;
-}
-
+/*
+ * Course catalogue – matches "Course Catalogue", "Filtered Results" and "No Results" in Figma.
+ * They are the same page: the intro text changes when the user searches or filters.
+ */
 function CourseCatalogue() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Filter state – what the user has typed and chosen
-  const [query, setQuery] = useState("");
-  const [level, setLevel] = useState("");
+  // What the user has typed, chosen and how the list is sorted
+  const [filters, setFilters] = useState(NO_FILTERS);
+  const [sort, setSort] = useState("recommended");
 
   useEffect(() => {
     getCourses()
@@ -42,27 +42,46 @@ function CourseCatalogue() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Only recalculate the list when the courses or the filters change
+  // Only recalculate when the courses, filters or sorting change
   const visibleCourses = useMemo(
-    () => courses.filter((course) => matchesFilters(course, query, level)),
-    [courses, query, level]
+    () => sortCourses(courses.filter((course) => matchesFilters(course, filters)), sort),
+    [courses, filters, sort]
   );
 
-  const hasFilters = query.trim() !== "" || level !== "";
-  const scope = [query.trim() && `“${query.trim()}”`, level].filter(Boolean).join(" · ");
+  const topics = useMemo(() => topicOptions(courses), [courses]);
+
+  function updateFilter(name, value) {
+    setFilters((current) => ({ ...current, [name]: value }));
+  }
 
   function clearFilters() {
-    setQuery("");
-    setLevel("");
+    setFilters(NO_FILTERS);
   }
+
+  const hasFilters = Object.values(filters).some((value) => value.trim() !== "");
+  const durationLabel = DURATION_OPTIONS.find((option) => option.value === filters.duration)?.label;
+  const scope = [filters.query.trim() && `“${filters.query.trim()}”`, toTitleCase(filters.topic), filters.level, durationLabel]
+    .filter(Boolean)
+    .join(" · ");
+
+  const intro = !hasFilters
+    ? {
+        eyebrow: "The Highcharts toolkit, one skill at a time",
+        heading: "Explore Courses",
+        text: "Hands-on, practical courses for every skill level.",
+      }
+    : {
+        eyebrow: "Courses / Search",
+        heading: "Find your next skill",
+        text:
+          visibleCourses.length > 0
+            ? "Courses that match your search and filters."
+            : "We couldn’t find a course for this search yet.",
+      };
 
   return (
     <main className="academy">
-      <PageIntro
-        eyebrow="The Highcharts toolkit, one skill at a time"
-        heading="Explore Courses"
-        text="Hands-on, practical courses for every skill level."
-      />
+      <PageIntro eyebrow={intro.eyebrow} heading={intro.heading} text={intro.text} />
 
       {loading && <p className="status-message">Loading courses…</p>}
 
@@ -74,21 +93,44 @@ function CourseCatalogue() {
 
       {!loading && !error && (
         <>
+          {!hasFilters && (
+            <RecommendationBanner
+              title="Your first chart starts here"
+              text="New to Highcharts? Fundamentals takes you from setup to an interactive chart."
+              href="/courses/1"
+            />
+          )}
+
           <section className="search-and-filters" aria-label="Search and filter courses">
-            <SearchField value={query} onChange={setQuery} />
+            <SearchField value={filters.query} onChange={(value) => updateFilter("query", value)} />
             <div className="filter-controls">
+              <FilterSelect
+                id="topic-filter"
+                label="Topic"
+                value={filters.topic}
+                options={topics}
+                onChange={(value) => updateFilter("topic", value)}
+              />
               <FilterSelect
                 id="level-filter"
                 label="Level"
-                value={level}
+                value={filters.level}
                 options={LEVEL_OPTIONS}
-                onChange={setLevel}
+                onChange={(value) => updateFilter("level", value)}
+              />
+              <FilterSelect
+                id="duration-filter"
+                label="Duration"
+                value={filters.duration}
+                options={DURATION_OPTIONS}
+                onChange={(value) => updateFilter("duration", value)}
               />
               {hasFilters && (
                 <Button variant="secondary" onClick={clearFilters}>
                   Clear all
                 </Button>
               )}
+              <SortSelect id="sort" value={sort} options={SORT_OPTIONS} onChange={setSort} />
             </div>
           </section>
 
@@ -115,6 +157,19 @@ function CourseCatalogue() {
               />
             )}
           </section>
+
+          {visibleCourses.length > 0 && (
+            <p className="catalogue-footnote">
+              {hasFilters ? (
+                `All ${visibleCourses.length} results shown. Clear filters to explore more courses.`
+              ) : (
+                <>
+                  You’re viewing all {courses.length} courses. Not sure where to start? Explore your{" "}
+                  <a href="/learning-path">Learning Path</a>.
+                </>
+              )}
+            </p>
+          )}
         </>
       )}
     </main>

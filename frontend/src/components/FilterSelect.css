@@ -8,6 +8,7 @@
 
 .filter-select__control {
   appearance: none;
+  field-sizing: content; /* as wide as the chosen option, like Figma */
   min-height: 48px;
   padding: var(--space-12) 40px var(--space-12) var(--space-16);
   background: var(--color-background-surface);
