@@ -13,3 +13,16 @@ export async function getCourse(id) {
   if (!response.ok) throw new Error("Failed to fetch course");
   return response.json();
 }
+
+// Enrolls the current (test) user in a course.
+export async function enrollInCourse(id) {
+  const response = await fetch(`${API_URL}/api/courses/${id}/enrollment`, { method: "POST" });
+  if (!response.ok) throw new Error("Failed to enroll");
+  return response.json();
+}
+
+// The current user leaves the course. Their progress in the course is deleted.
+export async function leaveCourse(id) {
+  const response = await fetch(`${API_URL}/api/courses/${id}/enrollment`, { method: "DELETE" });
+  if (!response.ok) throw new Error("Failed to leave course");
+}

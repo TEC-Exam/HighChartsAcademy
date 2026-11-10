@@ -11,6 +11,7 @@ import ComingSoon from "./pages/ComingSoon";
  *   /courses/:id    → course details
  *   /get-started    → create account
  *   /login          → log in
+ *   /courses/:id/lessons/:lessonId → lesson reader (coming soon)
  *   /learning-path, /my-learning → coming soon
  * Links are normal <a href>, so the browser loads the new page.
  * When we need more pages we can switch to React Router (see docs/decisions.md).
@@ -22,6 +23,7 @@ function getPage(path) {
   if (path === "/login") return <LoginPage />;
   if (path === "/learning-path") return <ComingSoon title="Learning Path" />;
   if (path === "/my-learning") return <ComingSoon title="My Learning" />;
+  if (/^\/courses\/\d+\/lessons\/\d+\/?$/.test(path)) return <ComingSoon title="Lesson" />;
   if (courseMatch) return <CourseDetails courseId={courseMatch[1]} />;
   return <CourseCatalogue />;
 }
