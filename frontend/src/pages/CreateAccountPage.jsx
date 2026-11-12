@@ -6,12 +6,12 @@ import Button from "../components/Button";
 /*
  * Create account – matches "Get Started / Create account" in Figma (step 1 of 3).
  * The MVP has no real accounts yet (see docs/decisions.md, ADR 006): nothing is sent or stored.
- * When the form is valid we continue to the course catalogue.
+ * When the form is valid we continue to step 2 (choose role).
  */
 function CreateAccountPage() {
   function handleSubmit(event) {
     event.preventDefault();
-    window.location.href = "/";
+    window.location.href = "/get-started/role";
   }
 
   return (

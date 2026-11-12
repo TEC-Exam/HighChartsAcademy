@@ -22,6 +22,12 @@ import "./CourseCatalogue.css";
 
 const NO_FILTERS = { query: "", topic: "", level: "", duration: "" };
 
+// A topic can come from the URL, e.g. /?topic=Dashboards after Get started step 3
+function filtersFromUrl() {
+  const topic = new URLSearchParams(window.location.search).get("topic") ?? "";
+  return { ...NO_FILTERS, topic };
+}
+
 /*
  * Course catalogue – matches "Course Catalogue", "Filtered Results" and "No Results" in Figma.
  * They are the same page: the intro text changes when the user searches or filters.
@@ -32,7 +38,7 @@ function CourseCatalogue() {
   const [error, setError] = useState(null);
 
   // What the user has typed, chosen and how the list is sorted
-  const [filters, setFilters] = useState(NO_FILTERS);
+  const [filters, setFilters] = useState(filtersFromUrl);
   const [sort, setSort] = useState("recommended");
 
   useEffect(() => {

@@ -1,0 +1,16 @@
+/* Step progress – the small step list under the heading on the Get started steps */
+
+.step-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
+
+.step-progress__item--done {
+  color: var(--color-feedback-success-text);
+}

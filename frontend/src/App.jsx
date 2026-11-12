@@ -4,13 +4,17 @@ import CourseCatalogue from "./pages/CourseCatalogue";
 import CourseDetails from "./pages/CourseDetails";
 import CreateAccountPage from "./pages/CreateAccountPage";
 import LoginPage from "./pages/LoginPage";
+import RoleSelectionPage from "./pages/RoleSelectionPage";
+import InterestsPage from "./pages/InterestsPage";
 import ComingSoon from "./pages/ComingSoon";
 
 /*
  * Simple routing based on the URL path:
  *   /               → course catalogue
  *   /courses/:id    → course details
- *   /get-started    → create account
+ *   /get-started    → create account (step 1 of 3)
+ *   /get-started/role → choose role (step 2 of 3)
+ *   /get-started/interests → choose interests (step 3 of 3)
  *   /login          → log in
  *   /courses/:id/lessons/:lessonId → lesson reader (coming soon)
  *   /learning-path, /my-learning → coming soon
@@ -21,6 +25,8 @@ function getPage(path) {
   const courseMatch = path.match(/^\/courses\/(\d+)\/?$/);
 
   if (path === "/get-started") return <CreateAccountPage />;
+  if (path === "/get-started/role") return <RoleSelectionPage />;
+  if (path === "/get-started/interests") return <InterestsPage />;
   if (path === "/login") return <LoginPage />;
   if (path === "/learning-path") return <ComingSoon title="Learning Path" />;
   if (path === "/my-learning") return <ComingSoon title="My Learning" />;
@@ -31,11 +37,12 @@ function getPage(path) {
 
 function App() {
   const path = window.location.pathname;
-  const isAuthPage = path === "/login" || path === "/get-started";
+  const isAuthPage = path === "/login" || path.startsWith("/get-started");
+  const steps = { "/get-started": 1, "/get-started/role": 2, "/get-started/interests": 3 };
 
   return (
     <>
-      <Header path={path} minimal={isAuthPage} />
+      <Header path={path} minimal={isAuthPage} step={steps[path]} />
       {/* Target for the "Skip to main content" link */}
       <div id="main-content" tabIndex={-1}>
         {getPage(path)}

@@ -154,3 +154,19 @@
 #main-content:focus {
   outline: none;
 }
+
+/* Step tag during Get started ("2 / 3"), like the Status Tag in the Get Started frames */
+.header__step {
+  margin-bottom: var(--space-16);
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-sm);
+  background: var(--color-background-brand-subtle);
+  font: var(--font-label);
+  color: var(--color-text-link);
+}
+
+@media (min-width: 1024px) {
+  .header__step {
+    margin-bottom: 0;
+  }
+}
