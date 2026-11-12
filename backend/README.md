@@ -18,6 +18,8 @@ The backend is an Express server that reads course data from a SQLite database a
   - `schema.sql` – the tables: `courses`, `modules`, `lessons`, `users`, `enrollments` and `lesson_progress`
   - `seed.js` – sample data: the six courses from the Figma design with modules and lessons, plus one test user
   - `coursesRepository.js` – all SQL queries for courses
+  - `enrollmentsRepository.js` – all SQL queries for enrollments
+- `config.js` – `TEST_USER_ID`, the seeded test user every request acts as until real login exists (ADR 006)
 
 ## Getting started
 ```bash
@@ -41,8 +43,10 @@ node server.js
 ## API endpoints
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| GET | /api/courses | Returns all courses as JSON |
-| GET | /api/courses/:id | Returns one course with its modules and lessons. `400` if the id is not a positive number, `404` if the course does not exist |
+| GET | /api/courses | Returns all courses as JSON, including `moduleCount` |
+| GET | /api/courses/:id | Returns one course with its modules, lessons and `enrolled: true/false`. `400` if the id is not a positive number, `404` if the course does not exist |
+| POST | /api/courses/:id/enrollment | Enrolls the test user in the course. `201` the first time, `200` if already enrolled |
+| DELETE | /api/courses/:id/enrollment | The test user leaves the course; their progress in that course is deleted. `204` |
 
 Example response:
 ```json
@@ -88,6 +92,5 @@ If something goes wrong on the server, the endpoints return status `500` with a 
 The React frontend fetches course data from `GET /api/courses` and `GET /api/courses/:id` through `frontend/src/services/api.js`. CORS is enabled so the frontend on port 5173 can call the backend on port 3000. Both must run at the same time; if the backend is stopped, the course catalogue shows "Could not load courses."
 
 ## Planned
-- Enrollment: let the test user enroll in a course
 - Lesson progress: mark lessons as completed and show progress per course
 - Admin statistics for Highsoft
