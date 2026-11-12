@@ -1,4 +1,5 @@
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 import CourseCatalogue from "./pages/CourseCatalogue";
 import CourseDetails from "./pages/CourseDetails";
 import CreateAccountPage from "./pages/CreateAccountPage";
@@ -39,6 +40,7 @@ function App() {
       <div id="main-content" tabIndex={-1}>
         {getPage(path)}
       </div>
+      <Footer />
     </>
   );
 }

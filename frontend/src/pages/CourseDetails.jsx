@@ -90,6 +90,10 @@ function CourseDetails({ courseId }) {
 
   const lessonCount = course.modules.reduce((sum, module) => sum + module.lessons.length, 0);
   const moduleLabel = course.modules.length === 1 ? "module" : "modules";
+  const allLessons = course.modules.flatMap((module) => module.lessons);
+  const exerciseCount = allLessons.filter((lesson) => lesson.title.startsWith("Exercise")).length;
+  const exerciseText = exerciseCount > 0 ? ` · ${exerciseCount} hands-on exercise${exerciseCount === 1 ? "" : "s"}` : "";
+  const ctaTitle = course.level === "Beginner" ? "Ready to build your first chart?" : "Ready to level up your charts?";
   const firstModule = course.modules[0];
   const firstLesson = firstModule?.lessons[0];
 
@@ -117,7 +121,9 @@ function CourseDetails({ courseId }) {
             <Button showIcon onClick={handleEnroll} disabled={saving}>
               {saving ? "Enrolling…" : "Enroll in course"}
             </Button>
-            <p className="course-overview__note">Free · Self-paced · Learn at your own pace</p>
+            <p className="course-overview__note">
+              {lessonCount} lessons{exerciseText} · Learn at your own pace
+            </p>
           </>
         )}
       </section>
@@ -163,7 +169,7 @@ function CourseDetails({ courseId }) {
 
       {!course.enrolled && (
         <CtaBanner
-          title="Ready to start learning?"
+          title={ctaTitle}
           text="Start with a gentle introduction, then put every new concept into practice."
         >
           <Button onClick={handleEnroll} disabled={saving}>

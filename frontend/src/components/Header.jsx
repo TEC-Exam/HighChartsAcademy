@@ -56,7 +56,7 @@ function Header({ path, minimal = false }) {
 
             {/* Test user until real login exists (docs/decisions.md, ADR 006) */}
             <span className="header__avatar" role="img" aria-label="Signed in as Markus">
-              M
+              ML
             </span>
           </>
         )}

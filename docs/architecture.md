@@ -19,14 +19,16 @@ flowchart TD
     CAT --> API[services/api.js]
     DET --> API
 
-    API -->|GET /api/courses| R[routes/courses.js]
-    API -->|GET /api/courses/:id| R
+    API -->|GET /api/courses, /api/courses/:id| R[routes/courses.js]
+    API -->|POST / DELETE /api/courses/:id/enrollment| R
     R --> C[controllers/coursesController.js]
+    R --> EC[controllers/enrollmentsController.js]
     C --> REPO[data/coursesRepository.js]
+    EC --> EREPO[data/enrollmentsRepository.js]
     REPO -->|parameterised SQL| DB[(SQLite – academy.db)]
-    DB --> REPO
-    REPO --> C
+    EREPO -->|parameterised SQL| DB
     C -->|JSON| API
+    EC -->|JSON| API
 ```
 
 ## Frontend
@@ -37,7 +39,8 @@ The frontend is built with React and Vite.
 | --- | --- |
 | `App.jsx` | Chooses the page from the URL path and renders the header |
 | `pages/` | Full pages: `CourseCatalogue`, `CourseDetails`, `CreateAccountPage`, `LoginPage`, `ComingSoon` |
-| `components/` | Reusable UI parts with the same names as the components in Figma, e.g. `CourseCard`, `LevelTag`, `SearchField`, `ModuleAccordion`, `Header` |
+| `components/` | Reusable UI parts with the same names as the components in Figma, e.g. `CourseCard`, `LevelTag`, `SearchField`, `FilterSelect`, `SortSelect`, `ModuleAccordion`, `NextLessonCard`, `ProgressBar`, `Header`, `Footer` |
+| `utils/courseFilters.js` | Search, filter (topic, level, duration) and sort logic for the catalogue |
 | `services/api.js` | All requests to the backend (Fetch API). Components never call `fetch` directly |
 | `styles/tokens.css` | Design tokens exported from the Figma variables (colours, spacing, radius, typography, elevation, light and dark mode) |
 | `styles/base.css` | Global styles, visible keyboard focus and the `.visually-hidden` helper |
@@ -48,8 +51,9 @@ Each component and page has its own CSS file next to it, and all styles use the 
 
 | Path | Page |
 | --- | --- |
-| `/` | Course catalogue with search and level filter |
-| `/courses/:id` | Course details with modules and lessons |
+| `/` | Course catalogue with search, topic, level and duration filters and sorting |
+| `/courses/:id` | Course details with modules and lessons. After enrolling, the same page shows the enrolled overview with "Your next lesson" and progress |
+| `/courses/:id/lessons/:lessonId` | Lesson (coming soon) |
 | `/get-started` | Create account (step 1 of 3) |
 | `/login` | Log in |
 | `/learning-path`, `/my-learning` | Coming soon |
@@ -68,14 +72,18 @@ The backend uses Node.js and Express and exposes a REST API that returns JSON.
 | `data/db.js` | Opens the database, turns on foreign keys, creates tables and seeds sample data the first time |
 | `data/schema.sql` | The tables |
 | `data/seed.js` | Sample data: the six courses from the Figma design and a test user |
+| `config.js` | `TEST_USER_ID` – the seeded test user that every request acts as until real login exists |
 | `data/coursesRepository.js` | All SQL for courses |
+| `data/enrollmentsRepository.js` | All SQL for enrollments |
 
 ### API endpoints
 
 | Method | Endpoint | Response |
 | --- | --- | --- |
-| GET | `/api/courses` | `200` with all courses |
-| GET | `/api/courses/:id` | `200` with one course, its modules and lessons · `400` if the id is not a positive number · `404` if the course does not exist |
+| GET | `/api/courses` | `200` with all courses, including `moduleCount` |
+| GET | `/api/courses/:id` | `200` with one course, its modules, lessons and `enrolled: true/false` · `400` if the id is not a positive number · `404` if the course does not exist |
+| POST | `/api/courses/:id/enrollment` | Enrolls the test user · `201` the first time, `200` if already enrolled · `400` / `404` as above |
+| DELETE | `/api/courses/:id/enrollment` | The test user leaves the course; their progress in the course is deleted · `204` |
 
 Server errors return `500` with a short error message; the details are only logged on the server.
 
@@ -133,18 +141,19 @@ erDiagram
 
 - Foreign keys, `UNIQUE` and `CHECK` constraints protect the data quality
 - Every query uses parameters (`?`) to protect against SQL injection
-- `enrollments` and `lesson_progress` exist in the schema but are not used by the API yet
+- `enrollments` is used for enrolling in and leaving courses; leaving a course also deletes the matching rows in `lesson_progress` (in one transaction)
+- `lesson_progress` will be filled when "Mark as complete" is built
 
 ## Privacy
 
-- We only store what the features need: name, email and role for users, and which lessons they have completed
+- We only store what the features need: name, email and role for users, which courses they are enrolled in and which lessons they have completed
+- Leaving a course deletes the progress in that course, so we do not keep data the user no longer wants
 - The MVP uses one seeded test user instead of real accounts, so no passwords are stored
 - The login and create account pages are UI only: nothing is sent or stored yet
 - No tracking or third-party analytics
 
 ## Planned Development
 
-- Enrolment: "Enroll in course" saves to `enrollments`
 - Lesson reader and "Mark as complete" with progress tracking
 - My Learning and Learning Path pages
 - "What you'll learn" and "Prerequisites" stored in the database
@@ -158,7 +167,6 @@ The reasons behind the stack and the structure are documented as Architecture De
 
 ## Current Limitations
 
-- The API is read-only
 - There is one test user and no real login
 - Links reload the page instead of using client-side routing
 - Search and filtering happen in the browser, which is fine for six courses but should move to the API if the catalogue grows

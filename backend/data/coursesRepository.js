@@ -1,9 +1,15 @@
 // All SQL for courses lives here. Every query uses parameters (?) – never string concatenation.
 const db = require("./db");
 
+// All courses, with the number of modules for the course cards ("4 modules")
 function getAllCourses() {
   return db
-    .prepare("SELECT id, title, description, level, topic, duration FROM courses ORDER BY id")
+    .prepare(
+      `SELECT id, title, description, level, topic, duration,
+              (SELECT COUNT(*) FROM modules WHERE modules.course_id = courses.id) AS moduleCount
+       FROM courses
+       ORDER BY id`
+    )
     .all();
 }
 
