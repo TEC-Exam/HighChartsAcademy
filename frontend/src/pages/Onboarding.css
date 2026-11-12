@@ -1,0 +1,98 @@
+/* Layout for the Get started steps 2 and 3 – matches "Role Selection" and "Learning Interests" in Figma */
+
+.onboarding__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.onboarding__eyebrow,
+.onboarding__heading,
+.onboarding__text {
+  margin: 0;
+}
+
+.onboarding__eyebrow {
+  font: var(--font-label);
+  color: var(--color-text-link);
+  text-transform: uppercase;
+}
+
+.onboarding__text {
+  color: var(--color-text-secondary);
+}
+
+.onboarding__choices {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.onboarding__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .onboarding__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .onboarding__grid--roles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.onboarding__selected {
+  margin: 0;
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
+
+/* Recommendation box on step 3 */
+.onboarding__tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-24);
+  background: var(--color-feedback-info-bg);
+  border-radius: var(--radius-lg);
+  color: var(--color-feedback-info-text);
+}
+
+.onboarding__tip-title {
+  margin: 0;
+  font: var(--font-label);
+}
+
+.onboarding__tip-text {
+  margin: 0;
+  font: var(--font-body-small);
+}
+
+/* Back on the left, Skip + Continue on the right */
+.onboarding__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.onboarding__forward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.onboarding__skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}

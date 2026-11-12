@@ -14,9 +14,10 @@ function isActive(href, path) {
 
 /*
  * Header – matches "Academy Header" (Desktop Nav / Tablet Nav / Mobile Nav) and "Main Navigation" in Figma.
- * minimal = only the logo (used on the log in / create account pages, like the Get Started frames).
+ * minimal = only the logo (used on the log in / Get started pages, like the Get Started frames).
+ * step = shows "2 / 3" on the right during Get started.
  */
-function Header({ path, minimal = false }) {
+function Header({ path, minimal = false, step }) {
   return (
     <header className="header">
       <a className="skip-link" href="#main-content">
@@ -35,6 +36,12 @@ function Header({ path, minimal = false }) {
             <span className="header__by">by Highsoft</span>
           </span>
         </a>
+
+        {minimal && step && (
+          <span className="header__step" aria-label={`Step ${step} of 3`}>
+            {step} / 3
+          </span>
+        )}
 
         {!minimal && (
           <>
