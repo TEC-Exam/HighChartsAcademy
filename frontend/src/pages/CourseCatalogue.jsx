@@ -134,7 +134,11 @@ function CourseCatalogue() {
             </div>
           </section>
 
-          <ResultsSummary count={visibleCourses.length} scope={scope || "Self-paced · Hands-on"} />
+          <ResultsSummary
+            count={visibleCourses.length}
+            scope={scope || "Self-paced · Hands-on"}
+            found={hasFilters}
+          />
 
           <section className="course-section" aria-labelledby="courses-heading">
             {/* Hidden h2 keeps the heading order h1 → h2 → h3 for screen readers */}
