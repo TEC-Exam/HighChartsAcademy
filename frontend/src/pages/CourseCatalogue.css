@@ -69,3 +69,77 @@
 .catalogue-footnote a {
   color: var(--color-text-link);
 }
+
+/* Search field */
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 52px;
+  padding: 0 var(--space-16);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* Show the focus ring around the whole field */
+.search-field:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-12) 0;
+  border: 0;
+  background: transparent;
+  font: var(--font-body);
+  color: var(--color-text-primary);
+}
+
+.search-field input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.search-field input:focus-visible {
+  outline: none;
+}
+
+/* Sort dropdown */
+
+.sort-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 48px;
+  padding-left: var(--space-12);
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
+
+.sort-select select {
+  appearance: none;
+  min-height: 48px;
+  padding: 0 var(--space-32) 0 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sort-select .select-chevron {
+  position: absolute;
+  right: var(--space-8);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}

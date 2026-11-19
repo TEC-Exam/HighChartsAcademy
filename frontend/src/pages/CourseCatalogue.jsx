@@ -2,14 +2,15 @@ import { useEffect, useState } from "react";
 import { getCourses } from "../services/api";
 import PageIntro from "../components/PageIntro";
 import RecommendationBanner from "../components/RecommendationBanner";
-import SearchField from "../components/SearchField";
 import FilterSelect from "../components/FilterSelect";
-import SortSelect from "../components/SortSelect";
 import Button from "../components/Button";
 import ResultsSummary from "../components/ResultsSummary";
 import CourseCard from "../components/CourseCard";
 import EmptyState from "../components/EmptyState";
 import "./CourseCatalogue.css";
+
+import searchIcon from "../assets/icons/search.svg";
+import chevronIcon from "../assets/icons/chevron-down-small.svg";
 
 const levels = ["Beginner", "Intermediate", "Advanced"];
 
@@ -182,7 +183,19 @@ function CourseCatalogue() {
             className="search-and-filters"
             aria-label="Search and filter courses"
           >
-            <SearchField value={query} onChange={setQuery} />
+            <div className="search-field">
+              <label htmlFor="course-search" className="visually-hidden">
+                Search courses
+              </label>
+              <img src={searchIcon} alt="" className="search-icon" />
+              <input
+                id="course-search"
+                type="search"
+                placeholder="Search courses"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+             />
+            </div>
             <div className="filter-controls">
               <FilterSelect
                 id="topic-filter"
@@ -210,13 +223,18 @@ function CourseCatalogue() {
                   Clear all
                 </Button>
               )}
-              <SortSelect
-                id="sort"
-                value={sort}
-                options={sortOptions}
-                onChange={setSort}
-              />
-            </div>
+             <div className="sort-select">
+               <label htmlFor="sort">Sort:</label>
+               <select id="sort" value={sort} onChange={(event) => setSort(event.target.value)}>
+                 {sortOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                   {option.label}
+                  </option>
+              ))}
+            </select>
+            <img src={chevronIcon} alt="" className="select-chevron" />
+           </div>
+          </div>
           </section>
 
           <ResultsSummary
