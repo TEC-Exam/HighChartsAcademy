@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react";
 import { getCourses } from "../services/api";
-import PageIntro from "../components/PageIntro";
 import RecommendationBanner from "../components/RecommendationBanner";
 import FilterSelect from "../components/FilterSelect";
 import Button from "../components/Button";
-import ResultsSummary from "../components/ResultsSummary";
 import CourseCard from "../components/CourseCard";
-import EmptyState from "../components/EmptyState";
 import "./CourseCatalogue.css";
 
 import searchIcon from "../assets/icons/search.svg";
@@ -141,6 +138,15 @@ function CourseCatalogue() {
   }
   const scope = hasFilters ? scopeParts.join(" · ") : "Self-paced · Hands-on";
 
+    // e.g. "6 courses" or "3 courses found"
+  let countText = `${visibleCourses.length} courses`;
+  if (visibleCourses.length === 1) {
+    countText = "1 course";
+  }
+  if (hasFilters) {
+    countText += " found";
+  }
+
   let introText = "Hands-on, practical courses for every skill level.";
   if (hasFilters && visibleCourses.length > 0) {
     introText = "Courses that match your search and filters.";
@@ -151,15 +157,13 @@ function CourseCatalogue() {
 
   return (
     <main className="academy">
-      <PageIntro
-        eyebrow={
-          hasFilters
-            ? "Courses / Search"
-            : "The Highcharts toolkit, one skill at a time"
-        }
-        heading={hasFilters ? "Find your next skill" : "Explore Courses TEST"}
-        text={introText}
-      />
+      <header className="page-intro">
+        <p className="eyebrow">
+          {hasFilters ? "Courses / Search" : "The Highcharts toolkit, one skill at a time"}
+        </p>
+        <h1>{hasFilters ? "Find your next skill" : "Explore Courses"}</h1>
+        <p className="intro-text">{introText}</p>
+      </header>
 
       {loading && <p className="status-message">Loading courses…</p>}
 
@@ -237,11 +241,12 @@ function CourseCatalogue() {
           </div>
           </section>
 
-          <ResultsSummary
-            count={visibleCourses.length}
-            scope={scope}
-            found={hasFilters}
-          />
+          <div className="results-summary">
+            <p className="results-count" role="status">
+              {countText}
+            </p>
+            <p className="results-scope">{scope}</p>
+          </div>
 
           <section className="course-section" aria-labelledby="courses-heading">
             {/* Hidden heading so screen readers get the order h1, h2, h3 */}
@@ -256,12 +261,16 @@ function CourseCatalogue() {
                 ))}
               </div>
             ) : (
-              <EmptyState
-                title="No courses match your search"
-                text="Try another search word or remove a filter to see more courses."
-                actionLabel="Clear filters"
-                onAction={clearFilters}
-              />
+              <div className="empty-state">
+                <div className="empty-icon">
+                   <img src={searchIcon} alt="" />
+                </div>
+                <h3>No courses match your search</h3>
+                <p>Try another search word or remove a filter to see more courses.</p>
+                <Button variant="secondary" onClick={clearFilters}>
+                  Clear filters
+                </Button>
+              </div>
             )}
           </section>
 
