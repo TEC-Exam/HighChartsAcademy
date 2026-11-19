@@ -38,9 +38,8 @@ The frontend is built with React and Vite.
 | Folder / file | Responsibility |
 | --- | --- |
 | `App.jsx` | Chooses the page from the URL path and renders the header |
-| `pages/` | Full pages: `CourseCatalogue`, `CourseDetails`, `CreateAccountPage`, `LoginPage`, `ComingSoon` |
+| `pages/` | Full pages: `CourseCatalogue` (also does the search, filtering and sorting), `CourseDetails`, `CreateAccountPage`, `RoleSelectionPage`, `InterestsPage`, `LoginPage`, `ComingSoon` |
 | `components/` | Reusable UI parts with the same names as the components in Figma, e.g. `CourseCard`, `LevelTag`, `SearchField`, `FilterSelect`, `SortSelect`, `ModuleAccordion`, `NextLessonCard`, `ProgressBar`, `Header`, `Footer` |
-| `utils/courseFilters.js` | Search, filter (topic, level, duration) and sort logic for the catalogue |
 | `services/api.js` | All requests to the backend (Fetch API). Components never call `fetch` directly |
 | `styles/tokens.css` | Design tokens exported from the Figma variables (colours, spacing, radius, typography, elevation, light and dark mode) |
 | `styles/base.css` | Global styles, visible keyboard focus and the `.visually-hidden` helper |
