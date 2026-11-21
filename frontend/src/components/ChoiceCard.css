@@ -1,122 +1,89 @@
-/* Choice card – the role and interest cards in the Get started frames */
+/* Selectable card on the Get started steps */
 
 .choice-card {
   position: relative;
-}
-
-/* The real input is hidden visually but still focusable and read by screen readers */
-.choice-card__input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.choice-card__label {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
+  display: flex;
   gap: var(--space-12);
-  height: 100%;
   padding: var(--space-16);
   background: var(--color-background-surface);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   color: var(--color-text-primary);
   cursor: pointer;
-  transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease;
 }
 
-.choice-card__label:hover {
+.choice-card:hover {
   border-color: var(--color-border-focus);
 }
 
-/* Tile layout (roles): icon and mark on top, text underneath */
-.choice-card--tile .choice-card__label {
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    "icon mark"
-    "text text";
-  align-items: start;
+/* Big cards for the roles: icon, title and text under each other */
+.choice-card.tile {
+  flex-direction: column;
   gap: var(--space-16);
   padding: var(--space-24);
 }
 
-.choice-card--tile .choice-icon {
-  grid-area: icon;
+/* Small rows for the interests: icon and title side by side */
+.choice-card.row {
+  align-items: center;
 }
 
-.choice-card--tile .choice-card__mark {
-  grid-area: mark;
+/* The real radio button or checkbox, in the top right corner */
+.choice-card input {
+  position: absolute;
+  top: var(--space-16);
+  right: var(--space-16);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--color-action-primary);
+  cursor: pointer;
 }
 
-.choice-card--tile .choice-card__text {
-  grid-area: text;
+.choice-card.tile input {
+  top: var(--space-24);
+  right: var(--space-24);
 }
 
-.choice-card__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+/* In a row, put the checkbox in the middle (up half its own height) */
+.choice-card.row input {
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-.choice-card__title {
+.choice-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.choice-card.tile .choice-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.choice-title {
+  padding-right: var(--space-32); /* room for the radio button or checkbox */
   font: var(--font-label);
 }
 
-.choice-card--tile .choice-card__title {
+.choice-card.tile .choice-title {
   font: var(--font-h4);
 }
 
-.choice-card__description {
+.choice-description {
   font: var(--font-body-small);
   color: var(--color-text-secondary);
 }
 
-.choice-icon {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: var(--color-text-link);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* The radio circle / checkbox square in the corner */
-.choice-card__mark {
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid var(--color-border-strong);
-}
-
-.choice-card__mark--radio {
-  border-radius: var(--radius-full);
-}
-
-.choice-card__mark--checkbox {
-  border-radius: var(--radius-sm);
-}
-
-/* Selected state – matches the purple cards in Figma */
-.choice-card--selected .choice-card__label {
+/* Selected card: purple background and a thicker border */
+.choice-card.selected {
   background: var(--color-background-brand-subtle);
-  border: 2px solid var(--color-border-focus);
-  padding: calc(var(--space-16) - 1px);
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
 }
 
-.choice-card--selected.choice-card--tile .choice-card__label {
-  padding: calc(var(--space-24) - 1px);
-}
-
-.choice-card--selected .choice-card__mark {
-  border-color: var(--color-action-primary);
-  background: var(--color-action-primary);
-  box-shadow: inset 0 0 0 3px var(--color-background-brand-subtle);
-}
-
-/* Visible keyboard focus on the whole card (WCAG 2.4.7) */
-.choice-card__input:focus-visible + .choice-card__label {
+/* Focus ring around the whole card when using the keyboard */
+.choice-card:has(input:focus-visible) {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
 }
