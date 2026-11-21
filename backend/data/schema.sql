@@ -52,3 +52,21 @@ CREATE TABLE IF NOT EXISTS lesson_progress (
   completed_at TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (user_id, lesson_id)
 );
+
+CREATE TABLE IF NOT EXISTS roles (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  value TEXT NOT NULL UNIQUE,
+  label TEXT NOT NULL,
+  description TEXT,
+  icon TEXT,
+  position INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS interests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  value TEXT NOT NULL UNIQUE,
+  label TEXT NOT NULL,
+  topic TEXT NOT NULL,
+  icon TEXT,
+  position INTEGER NOT NULL
+);

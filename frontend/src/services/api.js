@@ -47,3 +47,13 @@ export async function leaveCourse(id) {
   }
 }
 
+// Gets the roles and interests for the Get started steps
+export async function getOnboardingOptions() {
+  const response = await fetch("http://localhost:3000/api/onboarding");
+
+  if (!response.ok) {
+    throw new Error("Could not load the Get started options");
+  }
+
+  return response.json();
+}

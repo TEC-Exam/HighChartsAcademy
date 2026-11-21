@@ -96,6 +96,26 @@ const sampleCourses = [
   },
 ];
 
+// The choices on the Get started steps. The icons are in frontend/public/icons.
+const sampleRoles = [
+  { value: "developer", label: "Developer", description: "I build apps and want to use Highcharts in code.", icon: "/icons/role-developer.svg" },
+  { value: "designer", label: "Designer", description: "I design interfaces and want to visualize data clearly.", icon: "/icons/role-designer.svg" },
+  { value: "manager", label: "Manager", description: "I lead a team and want to understand what Highcharts can do.", icon: "/icons/role-manager.svg" },
+  { value: "student", label: "Student", description: "I am learning and want to use Highcharts in a project.", icon: "/icons/role-student.svg" },
+  { value: "data-scientist", label: "Data Scientist", description: "I work with data and want to communicate it clearly.", icon: "/icons/role-data-scientist.svg" },
+  { value: "other", label: "Other", description: "I have a different role and want to learn Highcharts.", icon: "/icons/role-other.svg" },
+];
+
+// Each interest points to a course topic, so we can suggest courses
+const sampleInterests = [
+  { value: "fundamentals", label: "Chart Fundamentals", topic: "Data visualization", icon: "/icons/interest-chart-fundamentals.svg" },
+  { value: "dashboards", label: "Dashboards", topic: "Dashboards", icon: "/icons/interest-dashboards.svg" },
+  { value: "real-time", label: "Real-time Data", topic: "Dashboards", icon: "/icons/interest-real-time-data.svg" },
+  { value: "accessibility", label: "Accessibility", topic: "Accessibility", icon: "/icons/interest-accessibility.svg" },
+  { value: "styling", label: "Custom Styling", topic: "Interactivity", icon: "/icons/interest-custom-styling.svg" },
+  { value: "storytelling", label: "Data Storytelling", topic: "Data visualization", icon: "/icons/interest-data-storytelling.svg" },
+];
+
 function seed(db) {
   const insertCourse = db.prepare(
     "INSERT INTO courses (title, description, level, topic, duration, duration_minutes, cta_title) VALUES (?, ?, ?, ?, ?, ?, ?)"
@@ -110,6 +130,13 @@ function seed(db) {
     "INSERT INTO lessons (module_id, title, content, position) VALUES (?, ?, ?, ?)"
   );
   const insertUser = db.prepare("INSERT INTO users (name, email) VALUES (?, ?)");
+
+    const insertRole = db.prepare(
+    "INSERT INTO roles (value, label, description, icon, position) VALUES (?, ?, ?, ?, ?)"
+  );
+  const insertInterest = db.prepare(
+    "INSERT INTO interests (value, label, topic, icon, position) VALUES (?, ?, ?, ?, ?)"
+  );
 
   const insertAll = db.transaction(() => {
     for (const course of sampleCourses) {
@@ -134,6 +161,14 @@ function seed(db) {
         });
       });
     }
+
+    sampleRoles.forEach((role, r) => {
+      insertRole.run(role.value, role.label, role.description, role.icon, r + 1);
+    });
+
+    sampleInterests.forEach((interest, i) => {
+      insertInterest.run(interest.value, interest.label, interest.topic, interest.icon, i + 1);
+    });
 
     // Test user until login is implemented
     insertUser.run("Markus", "markus@example.com");
