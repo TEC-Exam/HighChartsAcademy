@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { getCourses } from "../services/api";
-import RecommendationBanner from "../components/RecommendationBanner";
 import FilterSelect from "../components/FilterSelect";
 import Button from "../components/Button";
 import CourseCard from "../components/CourseCard";
@@ -8,6 +7,7 @@ import "./CourseCatalogue.css";
 
 import searchIcon from "../assets/icons/search.svg";
 import chevronIcon from "../assets/icons/chevron-down-small.svg";
+import recommendationIcon from "../assets/icons/recommendation.svg";
 
 const levels = ["Beginner", "Intermediate", "Advanced"];
 
@@ -176,11 +176,13 @@ function CourseCatalogue() {
       {!loading && !error && (
         <>
           {!hasFilters && (
-            <RecommendationBanner
-              title="Your first chart starts here"
-              text="New to Highcharts? Fundamentals takes you from setup to an interactive chart."
-              href="/courses/1"
-            />
+           <aside className="recommendation" aria-label="Recommendation">
+            <img src={recommendationIcon} alt="" className="recommendation-icon" />
+            <div className="recommendation-text">
+              <a href="/courses/1">Your first chart starts here</a>
+              <p>New to Highcharts? Fundamentals takes you from setup to an interactive chart.</p>
+            </div>
+           </aside>
           )}
 
           <section
