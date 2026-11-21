@@ -7,42 +7,50 @@ import Button from "../components/Button";
 import ModuleAccordion from "../components/ModuleAccordion";
 import NextLessonCard from "../components/NextLessonCard";
 import CtaBanner from "../components/CtaBanner";
-import "./CourseDetails.css";
 import arrowIcon from "../assets/icons/arrow-right.svg";
+import "./CourseDetails.css";
 
-/*
- * Course details – before enrolling it matches "Course Details" in Figma,
- * after enrolling it becomes the "Enrolled Course Overview" (same URL).
- */
 function CourseDetails({ courseId }) {
   const [course, setCourse] = useState(null);
-  const [status, setStatus] = useState("loading"); // "loading" | "ready" | "not-found" | "error"
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState(null); // { type: "success" | "error", text }
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("success");
 
+  // Load the course when the page opens
   useEffect(() => {
-    getCourse(courseId)
-      .then((data) => {
+    async function loadCourse() {
+      try {
+        const data = await getCourse(courseId);
+        setCourse(data); // null if the course does not exist
         if (data) {
-          setCourse(data);
-          setStatus("ready");
           document.title = `${data.title} – Highcharts Academy`;
-        } else {
-          setStatus("not-found");
         }
-      })
-      .catch(() => setStatus("error"));
+      } catch {
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadCourse();
   }, [courseId]);
+
+  // Shows a green or red message under the course overview
+  function showMessage(type, text) {
+    setMessageType(type);
+    setMessage(text);
+  }
 
   async function handleEnroll() {
     setSaving(true);
-    setMessage(null);
+    setMessage("");
     try {
       await enrollInCourse(course.id);
       setCourse({ ...course, enrolled: true });
-      setMessage({ type: "success", text: `You're enrolled in ${course.title}. Have fun learning!` });
+      showMessage("success", `You're enrolled in ${course.title}. Have fun learning!`);
     } catch {
-      setMessage({ type: "error", text: "Could not enroll you in the course. Please try again." });
+      showMessage("error", "Could not enroll you in the course. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -55,19 +63,19 @@ function CourseDetails({ courseId }) {
     if (!confirmed) return;
 
     setSaving(true);
-    setMessage(null);
+    setMessage("");
     try {
       await leaveCourse(course.id);
       setCourse({ ...course, enrolled: false });
-      setMessage({ type: "success", text: `You have left ${course.title}.` });
+      showMessage("success", `You have left ${course.title}.`);
     } catch {
-      setMessage({ type: "error", text: "Could not leave the course. Please try again." });
+      showMessage("error", "Could not leave the course. Please try again.");
     } finally {
       setSaving(false);
     }
   }
 
-  if (status === "loading") {
+  if (loading) {
     return (
       <main className="academy">
         <p className="status-message">Loading course…</p>
@@ -75,12 +83,12 @@ function CourseDetails({ courseId }) {
     );
   }
 
-  if (status === "not-found" || status === "error") {
+  if (error || !course) {
     return (
       <main className="academy">
         <Breadcrumb parentLabel="Courses" parentHref="/" current="Not found" />
         <p className="status-message status-message--error" role="alert">
-          {status === "not-found" ? "We could not find this course." : "Could not load the course."}
+          {error ? "Could not load the course." : "We could not find this course."}
         </p>
         <Button href="/" variant="secondary">
           Back to all courses
@@ -89,33 +97,56 @@ function CourseDetails({ courseId }) {
     );
   }
 
-  const lessonCount = course.modules.reduce((sum, module) => sum + module.lessons.length, 0);
-  const moduleLabel = course.modules.length === 1 ? "module" : "modules";
-  const allLessons = course.modules.flatMap((module) => module.lessons);
-  const exerciseCount = allLessons.filter((lesson) => lesson.title.startsWith("Exercise")).length;
-  const exerciseText = exerciseCount > 0 ? ` · ${exerciseCount} hands-on exercise${exerciseCount === 1 ? "" : "s"}` : "";
-  const ctaTitle = course.level === "Beginner" ? "Ready to build your first chart?" : "Ready to level up your charts?";
+  // Count the lessons and exercises in all modules
+  let lessonCount = 0;
+  let exerciseCount = 0;
+  for (const module of course.modules) {
+    for (const lesson of module.lessons) {
+      lessonCount++;
+      if (lesson.title.startsWith("Exercise")) {
+        exerciseCount++;
+      }
+    }
+  }
+
+  const moduleText =
+    course.modules.length === 1 ? "1 module" : `${course.modules.length} modules`;
+
+  let exerciseText = "";
+  if (exerciseCount === 1) {
+    exerciseText = " · 1 hands-on exercise";
+  }
+  if (exerciseCount > 1) {
+    exerciseText = ` · ${exerciseCount} hands-on exercises`;
+  }
+
+  const ctaTitle =
+    course.level === "Beginner"
+      ? "Ready to build your first chart?"
+      : "Ready to level up your charts?";
+
   const firstModule = course.modules[0];
-  const firstLesson = firstModule?.lessons[0];
+  let firstLesson = null;
+  if (firstModule) {
+    firstLesson = firstModule.lessons[0];
+  }
 
   return (
     <main className="academy">
       <Breadcrumb parentLabel="Courses" parentHref="/" current={course.title} />
 
       <section className="course-overview">
-        <h1 className="course-overview__title">{course.title}</h1>
+        <h1>{course.title}</h1>
 
-        <div className="course-overview__facts">
+        <div className="course-facts">
           {course.enrolled && <FactTag tone="success">Enrolled</FactTag>}
           <LevelTag level={course.level} />
           <FactTag>{course.duration}</FactTag>
-          <FactTag>
-            {course.modules.length} {moduleLabel}
-          </FactTag>
+          <FactTag>{moduleText}</FactTag>
           <FactTag>{lessonCount} lessons</FactTag>
         </div>
 
-        <p className="course-overview__description">{course.description}</p>
+        <p className="course-description">{course.description}</p>
 
         {!course.enrolled && (
           <>
@@ -123,17 +154,17 @@ function CourseDetails({ courseId }) {
               <img src={arrowIcon} alt="" />
               {saving ? "Enrolling…" : "Enroll in course"}
             </Button>
-            <p className="course-overview__note">
+            <p className="course-note">
               {lessonCount} lessons{exerciseText} · Learn at your own pace
             </p>
           </>
         )}
       </section>
 
-      {/* role="status" makes screen readers announce the message (WCAG 4.1.3) */}
-      <div role="status" aria-live="polite">
+      {/* Screen readers read the message out loud when it appears */}
+      <div role="status">
         {message && (
-          <p className={`status-message status-message--${message.type}`}>{message.text}</p>
+          <p className={`status-message status-message--${messageType}`}>{message}</p>
         )}
       </div>
 
@@ -151,13 +182,11 @@ function CourseDetails({ courseId }) {
       )}
 
       <section className="course-content" aria-labelledby="content-heading">
-        <h2 id="content-heading" className="course-content__title">
-          Course content
-        </h2>
-        <p className="course-content__summary">
-          {course.modules.length} {moduleLabel} · {lessonCount} lessons · {course.duration}
+        <h2 id="content-heading">Course content</h2>
+        <p className="content-summary">
+          {moduleText} · {lessonCount} lessons · {course.duration}
         </p>
-        <div className="course-content__modules">
+        <div className="module-list">
           {course.modules.map((module, index) => (
             <ModuleAccordion
               key={module.id}
