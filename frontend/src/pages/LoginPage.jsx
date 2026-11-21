@@ -1,12 +1,8 @@
 import AuthLayout from "../components/AuthLayout";
-import TextField from "../components/TextField";
 import Button from "../components/Button";
 
-/*
- * Log in – same layout and components as Create account.
- * The MVP has no real login yet (see docs/decisions.md, ADR 006): nothing is sent or stored.
- */
-export default function LoginPage() {
+// Log in. Nothing is checked or saved: we only use one test user for now.
+function LoginPage() {
   function handleSubmit(event) {
     event.preventDefault();
     window.location.href = "/";
@@ -15,27 +11,27 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <header className="auth-heading">
-        <h1 className="auth-heading__title">Log in</h1>
-        <p className="auth-heading__text">Welcome back! Continue where you left off.</p>
+        <h1>Log in</h1>
+        <p className="auth-intro">Welcome back! Continue where you left off.</p>
       </header>
 
       <form className="auth-form" onSubmit={handleSubmit}>
-        <TextField
-          id="login-email"
-          label="Email"
-          name="email"
-          type="email"
-          autoComplete="username"
-          required
-        />
-        <TextField
-          id="login-password"
-          label="Password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-        />
+        <div className="field">
+          <label htmlFor="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autoComplete="username" required />
+        </div>
+
+        <div className="field">
+          <label htmlFor="login-password">Password</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+          />
+        </div>
+
         <Button type="submit">Log in</Button>
       </form>
 
@@ -45,3 +41,5 @@ export default function LoginPage() {
     </AuthLayout>
   );
 }
+
+export default LoginPage;

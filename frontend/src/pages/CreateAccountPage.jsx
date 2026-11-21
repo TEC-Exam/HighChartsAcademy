@@ -1,13 +1,7 @@
 import AuthLayout from "../components/AuthLayout";
-import TextField from "../components/TextField";
-import Checkbox from "../components/Checkbox";
 import Button from "../components/Button";
 
-/*
- * Create account – matches "Get Started / Create account" in Figma (step 1 of 3).
- * The MVP has no real accounts yet (see docs/decisions.md, ADR 006): nothing is sent or stored.
- * When the form is valid we continue to step 2 (choose role).
- */
+// Step 1 of Get started. Nothing is saved: we only use one test user for now.
 function CreateAccountPage() {
   function handleSubmit(event) {
     event.preventDefault();
@@ -17,34 +11,40 @@ function CreateAccountPage() {
   return (
     <AuthLayout>
       <header className="auth-heading">
-        <p className="auth-heading__step">Step 1 of 3 · Account</p>
-        <h1 className="auth-heading__title">Create your account</h1>
-        <p className="auth-heading__text">Start learning Highcharts in a few minutes.</p>
+        <p className="auth-step">Step 1 of 3 · Account</p>
+        <h1>Create your account</h1>
+        <p className="auth-intro">Start learning Highcharts in a few minutes.</p>
       </header>
 
       <form className="auth-form" onSubmit={handleSubmit}>
-        <TextField
-          id="signup-email"
-          label="Email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-        />
-        <TextField
-          id="signup-password"
-          label="Password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          hint="Use at least 12 characters, including a number."
-          minLength={12}
-          pattern="(?=.*\d).{12,}"
-          required
-        />
-        <Checkbox id="signup-terms" name="terms" required>
-          I agree to the <a href="/terms">Terms of Service</a>.
-        </Checkbox>
+        <div className="field">
+          <label htmlFor="signup-email">Email</label>
+          <input id="signup-email" name="email" type="email" autoComplete="email" required />
+        </div>
+
+        <div className="field">
+          <label htmlFor="signup-password">Password</label>
+          <input
+            id="signup-password"
+            name="password"
+            type="password"
+            autoComplete="new-password"
+            minLength={12}
+            aria-describedby="password-hint"
+            required
+          />
+          <p className="hint" id="password-hint">
+            Use at least 12 characters.
+          </p>
+        </div>
+
+        <div className="terms">
+          <input id="signup-terms" name="terms" type="checkbox" required />
+          <label htmlFor="signup-terms">
+            I agree to the <a href="/terms">Terms of Service</a>.
+          </label>
+        </div>
+
         <Button type="submit">Create account</Button>
       </form>
 

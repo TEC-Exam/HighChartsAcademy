@@ -1,4 +1,4 @@
-/* Auth layout – matches the "Get Started" frames in Figma */
+/* Layout for the Create account and Log in pages */
 
 .auth-layout {
   display: grid;
@@ -8,7 +8,7 @@
   padding: var(--space-32) var(--space-16);
 }
 
-.auth-layout__form {
+.auth-content {
   display: flex;
   flex-direction: column;
   gap: var(--space-24);
@@ -16,7 +16,9 @@
   max-width: 424px;
 }
 
-.auth-layout__panel {
+/* Purple panel about the Academy */
+
+.auth-panel {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
@@ -25,25 +27,25 @@
   border-radius: var(--radius-lg);
 }
 
-.auth-layout__eyebrow {
+.auth-eyebrow {
   margin: 0;
   font: var(--font-label);
   color: var(--color-text-link);
   text-transform: uppercase;
 }
 
-.auth-layout__headline {
+.auth-headline {
   margin: 0;
   font: var(--font-h2);
   color: var(--color-text-primary);
 }
 
-.auth-layout__text {
+.auth-panel-text {
   margin: 0;
   color: var(--color-text-secondary);
 }
 
-.auth-layout__benefits {
+.auth-benefits {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-16);
@@ -54,11 +56,11 @@
   color: var(--color-text-link);
 }
 
-.auth-layout__benefits li::before {
+.auth-benefits li::before {
   content: "✓ ";
 }
 
-/* Desktop: brand panel on the left, form on the right (like Figma) */
+/* Desktop: panel on the left, form on the right */
 @media (min-width: 1024px) {
   .auth-layout {
     grid-template-columns: 490px 1fr;
@@ -67,43 +69,45 @@
     padding: var(--space-48) var(--space-32);
   }
 
-  .auth-layout__panel {
+  .auth-panel {
     order: -1;
-    padding: var(--space-32);
   }
 
-  .auth-layout__headline {
+  .auth-headline {
     font: var(--font-h1);
   }
 
-  .auth-layout__form {
+  .auth-content {
     justify-self: center;
   }
 }
 
-/* Shared styles for the text on the auth pages */
+/* Heading above the form */
+
 .auth-heading {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
 }
 
-.auth-heading__step {
+.auth-step {
   margin: 0;
   font: var(--font-body-small);
   color: var(--color-text-secondary);
   text-transform: uppercase;
 }
 
-.auth-heading__title {
+.auth-heading h1 {
   margin: 0;
   font: var(--font-h3);
 }
 
-.auth-heading__text {
+.auth-intro {
   margin: 0;
   color: var(--color-text-secondary);
 }
+
+/* The form */
 
 .auth-form {
   display: flex;
@@ -114,6 +118,63 @@
 .auth-form .button {
   width: 100%;
 }
+
+/* A text field with its label */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.field label {
+  font: var(--font-label);
+  color: var(--color-text-primary);
+}
+
+.field input {
+  min-height: 48px;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font: var(--font-body);
+  color: var(--color-text-primary);
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
+}
+
+.hint {
+  margin: 0;
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
+
+/* The terms checkbox */
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.terms input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--color-action-primary);
+  cursor: pointer;
+}
+
+.terms label {
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
+
+/* Small text under the form */
 
 .auth-footer {
   margin: 0;
