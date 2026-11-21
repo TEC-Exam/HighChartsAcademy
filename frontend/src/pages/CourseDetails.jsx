@@ -8,6 +8,7 @@ import ModuleAccordion from "../components/ModuleAccordion";
 import NextLessonCard from "../components/NextLessonCard";
 import CtaBanner from "../components/CtaBanner";
 import "./CourseDetails.css";
+import arrowIcon from "../assets/icons/arrow-right.svg";
 
 /*
  * Course details – before enrolling it matches "Course Details" in Figma,
@@ -118,7 +119,8 @@ function CourseDetails({ courseId }) {
 
         {!course.enrolled && (
           <>
-            <Button showIcon onClick={handleEnroll} disabled={saving}>
+            <Button onClick={handleEnroll} disabled={saving}>
+              <img src={arrowIcon} alt="" />
               {saving ? "Enrolling…" : "Enroll in course"}
             </Button>
             <p className="course-overview__note">

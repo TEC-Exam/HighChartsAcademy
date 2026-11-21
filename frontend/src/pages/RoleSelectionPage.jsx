@@ -4,6 +4,7 @@ import ChoiceCard from "../components/ChoiceCard";
 import Button from "../components/Button";
 import { ROLES, loadOnboarding, saveOnboarding } from "../utils/onboarding";
 import "./Onboarding.css";
+import arrowIcon from "../assets/icons/arrow-right.svg";
 
 /* Get started, step 2 of 3 – matches "Role Selection" in Figma. */
 function RoleSelectionPage() {
@@ -58,8 +59,8 @@ function RoleSelectionPage() {
           <a className="onboarding__skip" href="/get-started/interests">
             Skip for now
           </a>
-          <Button href="/get-started/interests" showIcon>
-            Continue
+          <Button href="/get-started/interests">
+            <img src={arrowIcon} alt="" />Continue
           </Button>
         </div>
       </div>
