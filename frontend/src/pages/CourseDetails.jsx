@@ -1,12 +1,8 @@
 import { useEffect, useState } from "react";
 import { getCourse, enrollInCourse, leaveCourse } from "../services/api";
-import Breadcrumb from "../components/Breadcrumb";
 import LevelTag from "../components/LevelTag";
-import FactTag from "../components/FactTag";
 import Button from "../components/Button";
 import ModuleAccordion from "../components/ModuleAccordion";
-import NextLessonCard from "../components/NextLessonCard";
-import CtaBanner from "../components/CtaBanner";
 import arrowIcon from "../assets/icons/arrow-right.svg";
 import "./CourseDetails.css";
 
@@ -86,7 +82,14 @@ function CourseDetails({ courseId }) {
   if (error || !course) {
     return (
       <main className="academy">
-        <Breadcrumb parentLabel="Courses" parentHref="/" current="Not found" />
+        <nav aria-label="Breadcrumb">
+          <ol className="breadcrumb">
+            <li>
+              <a href="/">Courses</a>
+            </li>
+            <li aria-current="page">Not found</li>
+          </ol>
+        </nav>
         <p className="status-message status-message--error" role="alert">
           {error ? "Could not load the course." : "We could not find this course."}
         </p>
@@ -133,17 +136,24 @@ function CourseDetails({ courseId }) {
 
   return (
     <main className="academy">
-      <Breadcrumb parentLabel="Courses" parentHref="/" current={course.title} />
+      <nav aria-label="Breadcrumb">
+        <ol className="breadcrumb">
+          <li>
+            <a href="/">Courses</a>
+          </li>
+          <li aria-current="page">{course.title}</li>
+        </ol>
+      </nav>
 
       <section className="course-overview">
         <h1>{course.title}</h1>
 
         <div className="course-facts">
-          {course.enrolled && <FactTag tone="success">Enrolled</FactTag>}
+          {course.enrolled && <span className="fact-tag success">Enrolled</span>}
           <LevelTag level={course.level} />
-          <FactTag>{course.duration}</FactTag>
-          <FactTag>{moduleText}</FactTag>
-          <FactTag>{lessonCount} lessons</FactTag>
+          <span className="fact-tag">{course.duration}</span>
+          <span className="fact-tag">{moduleText}</span>
+          <span className="fact-tag">{lessonCount} lessons</span>
         </div>
 
         <p className="course-description">{course.description}</p>
@@ -169,16 +179,31 @@ function CourseDetails({ courseId }) {
       </div>
 
       {course.enrolled && firstLesson && (
-        <NextLessonCard
-          courseId={course.id}
-          lesson={firstLesson}
-          moduleNumber={1}
-          moduleTitle={firstModule.title}
-          completed={0}
-          total={lessonCount}
-          onLeave={handleLeave}
-          leaving={saving}
-        />
+        <section className="next-lesson" aria-labelledby="next-lesson-title">
+          <p className="next-lesson-label">Your next lesson</p>
+          <h2 id="next-lesson-title">{firstLesson.title}</h2>
+          <p className="next-lesson-module">Module 1 · {firstModule.title}</p>
+
+          <label htmlFor="course-progress" className="progress-label">
+            0 of {lessonCount} lessons completed
+          </label>
+          <progress id="course-progress" value="0" max={lessonCount}></progress>
+
+          <div className="next-lesson-actions">
+            <Button href={`/courses/${course.id}/lessons/${firstLesson.id}`}>
+              <img src={arrowIcon} alt="" />
+              Start course
+            </Button>
+            <button
+              type="button"
+              className="leave-button"
+              onClick={handleLeave}
+              disabled={saving}
+            >
+              Leave course
+            </button>
+          </div>
+        </section>
       )}
 
       <section className="course-content" aria-labelledby="content-heading">
@@ -199,14 +224,13 @@ function CourseDetails({ courseId }) {
       </section>
 
       {!course.enrolled && (
-        <CtaBanner
-          title={ctaTitle}
-          text="Start with a gentle introduction, then put every new concept into practice."
-        >
+        <section className="cta-banner">
+          <h2>{ctaTitle}</h2>
+          <p>Start with a gentle introduction, then put every new concept into practice.</p>
           <Button onClick={handleEnroll} disabled={saving}>
             Enroll in course
           </Button>
-        </CtaBanner>
+        </section>
       )}
     </main>
   );

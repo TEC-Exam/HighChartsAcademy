@@ -39,12 +39,13 @@ The frontend is built with React and Vite.
 | --- | --- |
 | `App.jsx` | Chooses the page from the URL path and renders the header |
 | `pages/` | Full pages: `CourseCatalogue` (also does the search, filtering and sorting), `CourseDetails`, `CreateAccountPage`, `RoleSelectionPage`, `InterestsPage`, `LoginPage`, `ComingSoon` |
-| `components/` | Reusable UI parts with the same names as the components in Figma, e.g. `CourseCard`, `LevelTag`, `SearchField`, `FilterSelect`, `SortSelect`, `ModuleAccordion`, `NextLessonCard`, `ProgressBar`, `Header`, `Footer` |
+| `components/` | Reusable UI parts that are used in more than one place, with the same names as in Figma: `Header`, `Footer`, `CourseCard`, `LevelTag`, `Button`, `FilterSelect`, `ModuleAccordion`, and the Get started parts (`ChoiceCard`, `TextField`, `Checkbox`). Smaller parts are written as plain HTML in the page that uses them |
+| `assets/icons/` | Icons exported as SVG from Figma |
 | `services/api.js` | All requests to the backend (Fetch API). Components never call `fetch` directly |
 | `styles/tokens.css` | Design tokens exported from the Figma variables (colours, spacing, radius, typography, elevation, light and dark mode) |
 | `styles/base.css` | Global styles, visible keyboard focus and the `.visually-hidden` helper |
 
-Each component and page has its own CSS file next to it, and all styles use the design tokens instead of hard-coded values.
+Each component and page has its own CSS file next to it. Parts written as plain HTML are styled in the CSS file of the page that uses them. All styles use the design tokens instead of hard-coded values.
 
 ### Routes
 
