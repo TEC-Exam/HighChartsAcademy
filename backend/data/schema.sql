@@ -4,7 +4,9 @@ CREATE TABLE IF NOT EXISTS courses (
   description TEXT,
   level TEXT NOT NULL CHECK (level IN ('Beginner', 'Intermediate', 'Advanced')),
   topic TEXT,
-  duration TEXT
+  duration TEXT,
+  duration_minutes INTEGER,
+  cta_title TEXT
 );
 
 CREATE TABLE IF NOT EXISTS modules (
@@ -19,6 +21,13 @@ CREATE TABLE IF NOT EXISTS lessons (
   module_id INTEGER NOT NULL REFERENCES modules(id) ON DELETE CASCADE,
   title TEXT NOT NULL,
   content TEXT,
+  position INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS learning_outcomes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+  text TEXT NOT NULL,
   position INTEGER NOT NULL
 );
 

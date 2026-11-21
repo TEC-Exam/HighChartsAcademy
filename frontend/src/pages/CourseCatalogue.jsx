@@ -26,15 +26,6 @@ const sortOptions = [
   { value: "level", label: "Level: Beginner first" },
 ];
 
-// "1h 30m" becomes 90
-function toMinutes(duration) {
-  let minutes = 0;
-  for (const part of duration.split(" ")) {
-    if (part.endsWith("h")) minutes += parseInt(part) * 60;
-    if (part.endsWith("m")) minutes += parseInt(part);
-  }
-  return minutes;
-}
 
 // "data visualization" becomes "Data Visualization"
 function capitalize(text) {
@@ -88,7 +79,7 @@ function CourseCatalogue() {
   const visibleCourses = courses.filter((course) => {
     const text =
       `${course.title} ${course.description} ${course.topic}`.toLowerCase();
-    const minutes = toMinutes(course.duration);
+    const minutes = course.durationMinutes;
 
     if (query !== "" && !text.includes(query.toLowerCase())) return false;
     if (topic !== "" && course.topic !== topic) return false;
@@ -101,14 +92,10 @@ function CourseCatalogue() {
 
   // "recommended" keeps the order from the database
   if (sort === "shortest") {
-    visibleCourses.sort(
-      (a, b) => toMinutes(a.duration) - toMinutes(b.duration),
-    );
+    visibleCourses.sort((a, b) => a.durationMinutes - b.durationMinutes);
   }
   if (sort === "longest") {
-    visibleCourses.sort(
-      (a, b) => toMinutes(b.duration) - toMinutes(a.duration),
-    );
+    visibleCourses.sort((a, b) => b.durationMinutes - a.durationMinutes);
   }
   if (sort === "level") {
     visibleCourses.sort(

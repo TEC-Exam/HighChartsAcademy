@@ -123,11 +123,7 @@ function CourseDetails({ courseId }) {
     exerciseText = ` · ${exerciseCount} hands-on exercises`;
   }
 
-  const ctaTitle =
-    course.level === "Beginner"
-      ? "Ready to build your first chart?"
-      : "Ready to level up your charts?";
-
+  
   const firstModule = course.modules[0];
   let firstLesson = null;
   if (firstModule) {
@@ -170,6 +166,17 @@ function CourseDetails({ courseId }) {
           </>
         )}
       </section>
+
+      {course.outcomes.length > 0 && (
+        <section className="learn-box" aria-labelledby="learn-heading">
+          <h2 id="learn-heading">What you'll learn</h2>
+          <ul>
+            {course.outcomes.map((outcome) => (
+              <li key={outcome.id}>{outcome.text}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Screen readers read the message out loud when it appears */}
       <div role="status">
@@ -225,7 +232,7 @@ function CourseDetails({ courseId }) {
 
       {!course.enrolled && (
         <section className="cta-banner">
-          <h2>{ctaTitle}</h2>
+          <h2>{course.ctaTitle}</h2>
           <p>Start with a gentle introduction, then put every new concept into practice.</p>
           <Button onClick={handleEnroll} disabled={saving}>
             Enroll in course
