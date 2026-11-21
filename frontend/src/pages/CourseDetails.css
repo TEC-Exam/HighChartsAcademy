@@ -52,7 +52,7 @@
 }
 
 /* Green message after enrolling or leaving */
-.status-message--success {
+.status-message.success {
   padding: var(--space-12) var(--space-16);
   color: var(--color-feedback-success-text);
   background: var(--color-feedback-success-bg);

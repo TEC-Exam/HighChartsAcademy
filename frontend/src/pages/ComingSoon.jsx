@@ -1,6 +1,6 @@
 import Button from "../components/Button";
 
-/* Placeholder for pages that are designed in Figma but not built in code yet. */
+// Shown for pages that are not built yet, e.g. My Learning
 function ComingSoon({ title }) {
   return (
     <main className="academy">

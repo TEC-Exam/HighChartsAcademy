@@ -38,7 +38,7 @@
   color: var(--color-text-secondary);
 }
 
-.status-message--error {
+.status-message.error {
   padding: var(--space-12) var(--space-16);
   color: var(--color-feedback-error-text);
   background: var(--color-feedback-error-bg);

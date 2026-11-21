@@ -155,7 +155,7 @@ function CourseCatalogue() {
       {loading && <p className="status-message">Loading courses…</p>}
 
       {error && (
-        <p className="status-message status-message--error">
+        <p className="status-message error">
           Could not load courses.
         </p>
       )}

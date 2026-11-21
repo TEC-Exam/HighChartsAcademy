@@ -50,7 +50,7 @@ function RoleSelectionPage() {
       </header>
 
       {error && (
-        <p className="status-message status-message--error">Could not load the roles.</p>
+        <p className="status-message error">Could not load the roles.</p>
       )}
 
       <fieldset className="choices">
