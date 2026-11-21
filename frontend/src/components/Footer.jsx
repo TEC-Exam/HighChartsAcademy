@@ -1,13 +1,12 @@
 import "./Footer.css";
 
-/* Footer – matches "Footer" in Figma. */
 function Footer() {
   return (
     <footer className="footer">
-      <div className="footer__inner">
-        <p className="footer__copyright">© 2026 Highsoft · Highcharts Academy</p>
+      <div className="footer-inner">
+        <p>© 2026 Highsoft · Highcharts Academy</p>
         <nav aria-label="Footer">
-          <ul className="footer__links">
+          <ul className="footer-links">
             <li>
               <a href="/help">Help centre</a>
             </li>
