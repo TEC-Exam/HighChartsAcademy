@@ -48,11 +48,11 @@ flowchart LR
 | Method | Endpoint | What it does |
 | --- | --- | --- |
 | GET | `/api/courses` | All courses |
-| GET | `/api/courses/:id` | One course with modules and lessons (`404` if it does not exist) |
+| GET | `/api/courses/:id` | One course with learning outcomes, modules, lessons and `enrolled` (`404` if it does not exist) |
 | POST | `/api/courses/:id/enrollment` | Enroll in a course (`201`) |
 | DELETE | `/api/courses/:id/enrollment` | Leave a course (`204`) |
 | GET | `/api/onboarding` | The roles and interests for Get started |
-
+Server errors return `500` with a short message. The details are only logged on the server, so users never see them.
 ## Database
 
 The database is created automatically the first time the backend starts.

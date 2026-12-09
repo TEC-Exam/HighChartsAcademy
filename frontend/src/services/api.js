@@ -1,4 +1,6 @@
-const API_URL = "http://localhost:3000/api/courses";
+// Uses VITE_API_URL if it is set (for example when the app is deployed), otherwise the local backend
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API_URL = `${BASE_URL}/api/courses`;
 
 // Gets all courses
 export async function getCourses() {
@@ -49,7 +51,7 @@ export async function leaveCourse(id) {
 
 // Gets the roles and interests for the Get started steps
 export async function getOnboardingOptions() {
-  const response = await fetch("http://localhost:3000/api/onboarding");
+  const response = await fetch(`${BASE_URL}/api/onboarding`);
 
   if (!response.ok) {
     throw new Error("Could not load the Get started options");

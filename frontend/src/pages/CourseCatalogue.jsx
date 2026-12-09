@@ -75,13 +75,16 @@ function CourseCatalogue() {
   topics.sort();
   const topicOptions = topics.map((t) => ({ value: t, label: capitalize(t) }));
 
+  // The search text without spaces at the start and end
+  const search = query.trim().toLowerCase();
+
   // The courses that match the search and the filters
   const visibleCourses = courses.filter((course) => {
     const text =
       `${course.title} ${course.description} ${course.topic}`.toLowerCase();
     const minutes = course.durationMinutes;
 
-    if (query !== "" && !text.includes(query.toLowerCase())) return false;
+    if (search !== "" && !text.includes(search)) return false;
     if (topic !== "" && course.topic !== topic) return false;
     if (level !== "" && course.level !== level) return false;
     if (duration === "short" && minutes >= 90) return false;
@@ -103,9 +106,7 @@ function CourseCatalogue() {
     );
   }
 
-  const hasFilters =
-    query !== "" || topic !== "" || level !== "" || duration !== "";
-
+  const hasFilters = search !== "" || topic !== "" || level !== "" || duration !== "";
   function clearFilters() {
     setQuery("");
     setTopic("");
@@ -115,7 +116,7 @@ function CourseCatalogue() {
 
   // The text above the results, e.g. "sankey" · Beginner
   const scopeParts = [];
-  if (query !== "") scopeParts.push(`"${query}"`);
+  if (search !== "") scopeParts.push(`"${query.trim()}"`);
   if (topic !== "") scopeParts.push(capitalize(topic));
   if (level !== "") scopeParts.push(level);
   if (duration !== "") {
@@ -155,7 +156,7 @@ function CourseCatalogue() {
       {loading && <p className="status-message">Loading courses…</p>}
 
       {error && (
-        <p className="status-message error">
+        <p className="status-message error" role="alert">
           Could not load courses.
         </p>
       )}

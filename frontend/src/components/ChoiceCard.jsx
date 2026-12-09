@@ -3,7 +3,7 @@ import "./ChoiceCard.css";
 // A selectable card on the Get started steps.
 // type "radio" = choose one (roles), "checkbox" = choose several (interests).
 // layout "tile" = big card with text, "row" = small row.
-function ChoiceCard({ type, name, value, checked, onChange, icon, title, description, layout }) {
+function ChoiceCard({ type, name, value, checked, onChange, icon, title, description, layout = "tile" }) {
   let className = `choice-card ${layout}`;
   if (checked) {
     className += " selected";

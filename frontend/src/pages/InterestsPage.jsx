@@ -16,14 +16,19 @@ function InterestsPage() {
 
   // Load the interests, roles and courses when the page opens
   useEffect(() => {
-    async function loadData() {
+      async function loadData() {
       try {
         const options = await getOnboardingOptions();
         setInterests(options.interests);
         setRoles(options.roles);
-        setCourses(await getCourses());
       } catch {
         setError(true);
+      }
+
+      try {
+        setCourses(await getCourses());
+      } catch {
+        // The course suggestions are optional, so the page still works without them
       }
     }
     loadData();
