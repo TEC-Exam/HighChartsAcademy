@@ -3,6 +3,7 @@ const {
   getCourseById: findCourseById,
 } = require("../data/coursesRepository");
 const { isEnrolled } = require("../data/enrollmentsRepository");
+const { getCompletedLessonIds } = require("../data/progressRepository");
 const { TEST_USER_ID } = require("../config");
 
 // GET /api/courses – returns all courses from the database
@@ -32,8 +33,18 @@ function getCourseById(req, res) {
       return res.status(404).json({ error: "Course not found" });
     }
 
-    // Tell the frontend whether the current (test) user is enrolled
-    res.json({ ...course, enrolled: isEnrolled(TEST_USER_ID, id) });
+       // Mark each lesson as completed or not for the test user
+    const completedIds = getCompletedLessonIds(TEST_USER_ID, id);
+    const modules = course.modules.map((module) => ({
+      ...module,
+      lessons: module.lessons.map((lesson) => ({
+        ...lesson,
+        completed: completedIds.includes(lesson.id),
+      })),
+    }));
+
+    // Tell the frontend whether the test user is enrolled
+    res.json({ ...course, modules, enrolled: isEnrolled(TEST_USER_ID, id) });
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Could not load course" });
