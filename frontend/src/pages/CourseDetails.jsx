@@ -90,7 +90,7 @@ function CourseDetails({ courseId }) {
             <li aria-current="page">{error ? "Error" : "Not found"}</li>
           </ol>
         </nav>
-        <p className="status-message status-message--error" role="alert">
+        <p className="status-message error" role="alert">
           {error ? "Could not load the course." : "We could not find this course."}
         </p>
         <Button href="/" variant="secondary">
@@ -181,7 +181,7 @@ function CourseDetails({ courseId }) {
       {/* Screen readers read the message out loud when it appears */}
       <div role="status">
         {message && (
-          <p className={`status-message status-message--${messageType}`}>{message}</p>
+          <p className={`status-message ${messageType}`}>{message}</p>
         )}
       </div>
 
