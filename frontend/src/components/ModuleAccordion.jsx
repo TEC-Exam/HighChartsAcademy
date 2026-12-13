@@ -10,22 +10,39 @@ function ModuleAccordion({ module, number, defaultOpen }) {
   // 1 becomes "01"
   const moduleNumber = number < 10 ? `0${number}` : `${number}`;
 
+  // How many lessons in this module are completed
+  let completedCount = 0;
+  for (const lesson of module.lessons) {
+    if (lesson.completed) {
+      completedCount++;
+    }
+  }
+
+  let status = "Not started";
+  if (completedCount > 0 && completedCount === module.lessons.length) {
+    status = "Completed";
+  } else if (completedCount > 0) {
+    status = "In progress";
+  }
+
+
   return (
     <details className="module" open={defaultOpen}>
       <summary>
         <span className="module-number">{moduleNumber}</span>
         <span className="module-info">
           <span className="module-title">{module.title}</span>
-          <span className="module-meta">{lessonText} · Not started</span>
+          <span className="module-meta">{lessonText} · {status}</span>
         </span>
         <img src={chevronIcon} alt="" className="module-chevron" />
       </summary>
 
       <ol className="lesson-list">
         {module.lessons.map((lesson) => (
-          <li key={lesson.id}>
+          <li key={lesson.id} className={lesson.completed ? "done" : ""}>
             <span className="lesson-icon"></span>
             {lesson.title}
+            {lesson.completed && <span className="visually-hidden"> (completed)</span>}
           </li>
         ))}
       </ol>
