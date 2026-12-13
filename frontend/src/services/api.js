@@ -59,3 +59,16 @@ export async function getOnboardingOptions() {
 
   return response.json();
 }
+
+// Saves that the test user has completed a lesson
+export async function completeLesson(lessonId) {
+  const response = await fetch(`${BASE_URL}/api/lessons/${lessonId}/completion`, {
+    method: "POST",
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not save your progress");
+  }
+
+  return response.json();
+}

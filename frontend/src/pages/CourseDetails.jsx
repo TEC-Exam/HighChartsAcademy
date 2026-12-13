@@ -100,17 +100,34 @@ function CourseDetails({ courseId }) {
     );
   }
 
-  // Count the lessons and exercises in all modules
+  // Count the lessons, exercises and completed lessons, and find the next lesson
   let lessonCount = 0;
   let exerciseCount = 0;
+  let completedCount = 0;
+  let nextLesson = null;
+  let nextModule = null;
+  let nextModuleNumber = 0;
+  let moduleNumber = 0;
+
   for (const module of course.modules) {
+    moduleNumber++;
     for (const lesson of module.lessons) {
       lessonCount++;
       if (lesson.title.startsWith("Exercise")) {
         exerciseCount++;
       }
+      if (lesson.completed) {
+        completedCount++;
+      } else if (nextLesson === null) {
+        // The first lesson that is not completed
+        nextLesson = lesson;
+        nextModule = module;
+        nextModuleNumber = moduleNumber;
+      }
     }
   }
+
+  const started = completedCount > 0;
 
   const moduleText =
     course.modules.length === 1 ? "1 module" : `${course.modules.length} modules`;
@@ -121,13 +138,6 @@ function CourseDetails({ courseId }) {
   }
   if (exerciseCount > 1) {
     exerciseText = ` · ${exerciseCount} hands-on exercises`;
-  }
-
-  
-  const firstModule = course.modules[0];
-  let firstLesson = null;
-  if (firstModule) {
-    firstLesson = firstModule.lessons[0];
   }
 
   return (
@@ -185,22 +195,35 @@ function CourseDetails({ courseId }) {
         )}
       </div>
 
-      {course.enrolled && firstLesson && (
+      {course.enrolled && (
         <section className="next-lesson" aria-labelledby="next-lesson-title">
-          <p className="next-lesson-label">Your next lesson</p>
-          <h2 id="next-lesson-title">{firstLesson.title}</h2>
-          <p className="next-lesson-module">Module 1 · {firstModule.title}</p>
+          {nextLesson ? (
+            <>
+              <p className="next-lesson-label">Your next lesson</p>
+              <h2 id="next-lesson-title">{nextLesson.title}</h2>
+              <p className="next-lesson-module">
+                Module {nextModuleNumber} · {nextModule.title}
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="next-lesson-label">Course completed</p>
+              <h2 id="next-lesson-title">You have completed all the lessons</h2>
+            </>
+          )}
 
           <label htmlFor="course-progress" className="progress-label">
-            0 of {lessonCount} lessons completed
+            {completedCount} of {lessonCount} lessons completed
           </label>
-          <progress id="course-progress" value="0" max={lessonCount}></progress>
+          <progress id="course-progress" value={completedCount} max={lessonCount}></progress>
 
           <div className="next-lesson-actions">
-            <Button href={`/courses/${course.id}/lessons/${firstLesson.id}`}>
-              <img src={arrowIcon} alt="" />
-              Start course
-            </Button>
+            {nextLesson && (
+              <Button href={`/courses/${course.id}/lessons/${nextLesson.id}`}>
+                <img src={arrowIcon} alt="" />
+                {started ? "Continue learning" : "Start course"}
+              </Button>
+            )}
             <button
               type="button"
               className="leave-button"
