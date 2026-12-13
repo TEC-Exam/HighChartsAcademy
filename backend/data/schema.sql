@@ -6,7 +6,8 @@ CREATE TABLE IF NOT EXISTS courses (
   topic TEXT,
   duration TEXT,
   duration_minutes INTEGER,
-  cta_title TEXT
+  cta_title TEXT,
+  path_position INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS modules (

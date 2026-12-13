@@ -47,12 +47,15 @@ flowchart LR
 
 | Method | Endpoint | What it does |
 | --- | --- | --- |
-| GET | `/api/courses` | All courses |
+| GET | `/api/courses` | All courses, each with `pathPosition` (the order in Learning Path) |
 | GET | `/api/courses/:id` | One course with learning outcomes, modules, lessons and `enrolled` (`404` if it does not exist) |
 | POST | `/api/courses/:id/enrollment` | Enroll in a course (`201`) |
 | DELETE | `/api/courses/:id/enrollment` | Leave a course (`204`) |
 | GET | `/api/onboarding` | The roles and interests for Get started |
+| GET | `/api/my-learning` | The courses the user is enrolled in, with completed and total lessons and the next lesson |
+
 Server errors return `500` with a short message. The details are only logged on the server, so users never see them.
+
 ## Database
 
 The database is created automatically the first time the backend starts.
@@ -70,6 +73,7 @@ erDiagram
 ```
 
 `ROLES` and `INTERESTS` are separate tables with the choices for Get started.
+`COURSES.path_position` is the order of the courses in Learning Path (1 to 6).
 
 ## Privacy
 
@@ -80,6 +84,5 @@ erDiagram
 ## Not built yet
 
 - Lessons and "Mark as complete"
-- My Learning and Learning Path
+- The My Learning and Learning Path pages (the backend for My Learning is done)
 - Real login
-- Learning outcomes for five of the six courses

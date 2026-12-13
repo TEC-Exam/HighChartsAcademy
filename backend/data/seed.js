@@ -9,6 +9,7 @@ const sampleCourses = [
     duration: "1h 30m",
     durationMinutes: 90,
     ctaTitle: "Ready to build your first chart?",
+    pathPosition: 2,
     outcomes: [
       "Create and configure your first chart",
       "Work with series, axes and tooltips",
@@ -29,7 +30,12 @@ const sampleCourses = [
     duration: "2h 15m",
     durationMinutes: 135,
     ctaTitle: "Ready to level up your charts?",
-    outcomes: [],
+    pathPosition: 5,
+    outcomes: [
+      "Choose the right charts and layout for a dashboard",
+      "Connect charts with shared data and synchronised tooltips",
+      "Update charts with live data and keep them fast",
+    ],
     modules: [
       { title: "Planning a dashboard", lessons: ["Choosing the right charts", "Layout and hierarchy"] },
       { title: "Connecting the charts", lessons: ["Shared data sources", "Synchronised tooltips"] },
@@ -44,7 +50,12 @@ const sampleCourses = [
     duration: "1h 45m",
     durationMinutes: 105,
     ctaTitle: "Ready to level up your charts?",
-    outcomes: [],
+    pathPosition: 4,
+    outcomes: [
+      "Understand who uses assistive technology and what WCAG requires",
+      "Add screen reader descriptions and keyboard navigation",
+      "Use colour-blind friendly palettes, patterns and labels",
+    ],
     modules: [
       { title: "Why accessibility matters", lessons: ["Who uses assistive technology", "WCAG for charts"] },
       { title: "The accessibility module", lessons: ["Screen reader descriptions", "Keyboard navigation"] },
@@ -59,7 +70,12 @@ const sampleCourses = [
     duration: "2h 40m",
     durationMinutes: 160,
     ctaTitle: "Ready to level up your charts?",
-    outcomes: [],
+    pathPosition: 6,
+    outcomes: [
+      "Add drilldown, including multi-level drilldown",
+      "Format tooltips, including shared and split tooltips",
+      "Respond to click and hover events and update charts from them",
+    ],
     modules: [
       { title: "Drilldown", lessons: ["Drilldown basics", "Multi-level drilldown"] },
       { title: "Custom tooltips", lessons: ["Formatting tooltips", "Shared and split tooltips"] },
@@ -74,7 +90,12 @@ const sampleCourses = [
     duration: "1h 10m",
     durationMinutes: 70,
     ctaTitle: "Ready to build your first chart?",
-    outcomes: [],
+    pathPosition: 1,
+    outcomes: [
+      "Pick the right chart for comparisons, trends and parts of a whole",
+      "Avoid axes that mislead the viewer",
+      "Keep charts clear by leaving out what does not help",
+    ],
     modules: [
       { title: "Choosing a chart type", lessons: ["Comparisons and trends", "Parts of a whole"] },
       { title: "Clear and honest charts", lessons: ["Axes that do not mislead", "Less is more"] },
@@ -88,7 +109,12 @@ const sampleCourses = [
     duration: "1h 20m",
     durationMinutes: 80,
     ctaTitle: "Ready to build your first chart?",
-    outcomes: [],
+    pathPosition: 3,
+    outcomes: [
+      "Find the key message in your data",
+      "Shape a chart for your audience",
+      "Guide attention with highlights, annotations and titles",
+    ],
     modules: [
       { title: "Finding the story", lessons: ["What is the key message?", "Knowing your audience"] },
       { title: "Guiding attention", lessons: ["Highlighting what matters", "Annotations and titles"] },
@@ -118,7 +144,7 @@ const sampleInterests = [
 
 function seed(db) {
   const insertCourse = db.prepare(
-    "INSERT INTO courses (title, description, level, topic, duration, duration_minutes, cta_title) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    "INSERT INTO courses (title, description, level, topic, duration, duration_minutes, cta_title, path_position) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
   );
   const insertOutcome = db.prepare(
     "INSERT INTO learning_outcomes (course_id, text, position) VALUES (?, ?, ?)"
@@ -147,7 +173,8 @@ function seed(db) {
         course.topic,
         course.duration,
         course.durationMinutes,
-        course.ctaTitle
+        course.ctaTitle,
+        course.pathPosition
       ).lastInsertRowid;
 
       course.outcomes.forEach((text, o) => {
