@@ -53,6 +53,8 @@ flowchart LR
 | DELETE | `/api/courses/:id/enrollment` | Leave a course (`204`) |
 | GET | `/api/onboarding` | The roles and interests for Get started |
 | GET | `/api/my-learning` | The courses the user is enrolled in, with completed and total lessons and the next lesson |
+| GET | `/api/lessons/:id` | One lesson with its text, module, course and the ids of the previous and next lesson (`404` if it does not exist) |
+| POST | `/api/lessons/:id/completion` | Mark a lesson as completed for the test user (`201` first time, `200` if already completed) |
 
 Server errors return `500` with a short message. The details are only logged on the server, so users never see them.
 
@@ -74,6 +76,7 @@ erDiagram
 
 `ROLES` and `INTERESTS` are separate tables with the choices for Get started.
 `COURSES.path_position` is the order of the courses in Learning Path (1 to 6).
+`LESSONS.content` is the lesson text. Blocks are separated by an empty line, `## ` starts a heading, `~~~` goes before and after code, and `> ` starts the key takeaway.
 
 ## Privacy
 
@@ -83,6 +86,6 @@ erDiagram
 
 ## Not built yet
 
-- Lessons and "Mark as complete"
+- The Lesson reader page (the backend for lessons is done)
 - The My Learning and Learning Path pages (the backend for My Learning is done)
 - Real login
