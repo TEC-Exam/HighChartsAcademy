@@ -235,7 +235,7 @@ function seed(db) {
     });
 
     // Test user until login is implemented
-    insertUser.run("Markus", "markus@example.com");
+        insertUser.run("Markus Larsen", "markus@example.com");
   });
 
   insertAll();
