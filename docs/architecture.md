@@ -33,6 +33,8 @@ flowchart LR
 | `/courses/:id` | Course details. You can enroll and leave here |
 | `/get-started`, `/get-started/role`, `/get-started/interests` | Create account, choose role, choose interests |
 | `/login` | Log in |
+| `/courses/:id/lessons/:lessonId/complete` | Lesson completion: "Great job!", progress and the next lesson |
+| `/profile` | My profile: name, email and colour mode |
 
 ## Backend (`backend`)
 
@@ -57,6 +59,7 @@ flowchart LR
 | POST | `/api/lessons/:id/completion` | Mark a lesson as completed for the test user (`201` first time, `200` if already completed) |
 
 Server errors return `500` with a short message. The details are only logged on the server, so users never see them.
+| GET | `/api/users/me` | The test user's name and email |
 
 ## Database
 
@@ -89,3 +92,4 @@ erDiagram
 - The Lesson reader page (the backend for lessons is done)
 - The My Learning and Learning Path pages (the backend for My Learning is done)
 - Real login
+- On My profile: learning preferences, account & security, and privacy & data
