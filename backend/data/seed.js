@@ -9,6 +9,7 @@ const sampleCourses = [
     duration: "1h 30m",
     durationMinutes: 90,
     ctaTitle: "Ready to build your first chart?",
+    pathPosition: 2,
     outcomes: [
       "Create and configure your first chart",
       "Work with series, axes and tooltips",
@@ -29,6 +30,7 @@ const sampleCourses = [
     duration: "2h 15m",
     durationMinutes: 135,
     ctaTitle: "Ready to level up your charts?",
+    pathPosition: 5,
     outcomes: [],
     modules: [
       { title: "Planning a dashboard", lessons: ["Choosing the right charts", "Layout and hierarchy"] },
@@ -44,6 +46,7 @@ const sampleCourses = [
     duration: "1h 45m",
     durationMinutes: 105,
     ctaTitle: "Ready to level up your charts?",
+    pathPosition: 4,
     outcomes: [],
     modules: [
       { title: "Why accessibility matters", lessons: ["Who uses assistive technology", "WCAG for charts"] },
@@ -59,6 +62,7 @@ const sampleCourses = [
     duration: "2h 40m",
     durationMinutes: 160,
     ctaTitle: "Ready to level up your charts?",
+    pathPosition: 6,
     outcomes: [],
     modules: [
       { title: "Drilldown", lessons: ["Drilldown basics", "Multi-level drilldown"] },
@@ -74,6 +78,7 @@ const sampleCourses = [
     duration: "1h 10m",
     durationMinutes: 70,
     ctaTitle: "Ready to build your first chart?",
+    pathPosition: 1,
     outcomes: [],
     modules: [
       { title: "Choosing a chart type", lessons: ["Comparisons and trends", "Parts of a whole"] },
@@ -88,6 +93,7 @@ const sampleCourses = [
     duration: "1h 20m",
     durationMinutes: 80,
     ctaTitle: "Ready to build your first chart?",
+    pathPosition: 3,
     outcomes: [],
     modules: [
       { title: "Finding the story", lessons: ["What is the key message?", "Knowing your audience"] },
@@ -118,7 +124,7 @@ const sampleInterests = [
 
 function seed(db) {
   const insertCourse = db.prepare(
-    "INSERT INTO courses (title, description, level, topic, duration, duration_minutes, cta_title) VALUES (?, ?, ?, ?, ?, ?, ?)"
+    "INSERT INTO courses (title, description, level, topic, duration, duration_minutes, cta_title, path_position) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
   );
   const insertOutcome = db.prepare(
     "INSERT INTO learning_outcomes (course_id, text, position) VALUES (?, ?, ?)"
@@ -147,7 +153,8 @@ function seed(db) {
         course.topic,
         course.duration,
         course.durationMinutes,
-        course.ctaTitle
+        course.ctaTitle,
+        course.pathPosition
       ).lastInsertRowid;
 
       course.outcomes.forEach((text, o) => {

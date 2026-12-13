@@ -7,6 +7,7 @@ function getAllCourses() {
     .prepare(
       `SELECT id, title, description, level, topic, duration,
               duration_minutes AS durationMinutes,
+              path_position AS pathPosition,
               (SELECT COUNT(*) FROM modules WHERE modules.course_id = courses.id) AS moduleCount
        FROM courses
        ORDER BY id`
