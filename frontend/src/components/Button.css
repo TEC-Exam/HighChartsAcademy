@@ -1,4 +1,4 @@
-/* Button – matches "Button Primary" and "Button Secondary" in Figma */
+/* Button */
 
 .button {
   display: inline-flex;
@@ -12,38 +12,33 @@
   font: var(--font-label);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--motion-fast) ease;
 }
 
-.button--primary {
+.button.primary {
   background: var(--color-action-primary);
   color: var(--color-text-inverse);
 }
 
-.button--primary:hover {
+.button.primary:hover {
   background: var(--color-action-primary-hover);
 }
 
-.button--primary:active {
+.button.primary:active {
   background: var(--color-action-primary-pressed);
 }
 
-.button--secondary {
+.button.secondary {
   background: var(--color-background-surface);
   border-color: var(--color-border-strong);
   color: var(--color-text-link);
 }
 
-.button--secondary:hover {
+.button.secondary:hover {
   background: var(--color-background-subtle);
 }
 
-.button__icon {
+/* Icon inside a button */
+.button img {
   width: 20px;
   height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }

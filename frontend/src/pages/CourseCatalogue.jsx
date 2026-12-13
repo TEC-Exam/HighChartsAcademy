@@ -1,98 +1,162 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { getCourses } from "../services/api";
-import PageIntro from "../components/PageIntro";
-import RecommendationBanner from "../components/RecommendationBanner";
-import SearchField from "../components/SearchField";
 import FilterSelect from "../components/FilterSelect";
-import SortSelect from "../components/SortSelect";
 import Button from "../components/Button";
-import ResultsSummary from "../components/ResultsSummary";
 import CourseCard from "../components/CourseCard";
-import EmptyState from "../components/EmptyState";
-import {
-  DURATION_OPTIONS,
-  LEVEL_OPTIONS,
-  SORT_OPTIONS,
-  matchesFilters,
-  sortCourses,
-  toTitleCase,
-  topicOptions,
-} from "../utils/courseFilters";
 import "./CourseCatalogue.css";
 
-const NO_FILTERS = { query: "", topic: "", level: "", duration: "" };
+import searchIcon from "../assets/icons/search.svg";
+import chevronIcon from "../assets/icons/chevron-down-small.svg";
+import recommendationIcon from "../assets/icons/recommendation.svg";
 
-// A topic can come from the URL, e.g. /?topic=Dashboards after Get started step 3
-function filtersFromUrl() {
-  const topic = new URLSearchParams(window.location.search).get("topic") ?? "";
-  return { ...NO_FILTERS, topic };
+const levels = ["Beginner", "Intermediate", "Advanced"];
+
+const levelOptions = levels.map((level) => ({ value: level, label: level }));
+
+const durationOptions = [
+  { value: "short", label: "Under 1h 30m" },
+  { value: "medium", label: "1h 30m – 2h" },
+  { value: "long", label: "Over 2h" },
+];
+
+const sortOptions = [
+  { value: "recommended", label: "Recommended" },
+  { value: "shortest", label: "Shortest first" },
+  { value: "longest", label: "Longest first" },
+  { value: "level", label: "Level: Beginner first" },
+];
+
+
+// "data visualization" becomes "Data Visualization"
+function capitalize(text) {
+  return text
+    .split(" ")
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(" ");
 }
 
-/*
- * Course catalogue – matches "Course Catalogue", "Filtered Results" and "No Results" in Figma.
- * They are the same page: the intro text changes when the user searches or filters.
- */
 function CourseCatalogue() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // What the user has typed, chosen and how the list is sorted
-  const [filters, setFilters] = useState(filtersFromUrl);
+  // A topic can come from the URL after Get started, e.g. /?topic=Dashboards
+  const topicFromUrl =
+    new URLSearchParams(window.location.search).get("topic") || "";
+
+  const [query, setQuery] = useState("");
+  const [topic, setTopic] = useState(topicFromUrl);
+  const [level, setLevel] = useState("");
+  const [duration, setDuration] = useState("");
   const [sort, setSort] = useState("recommended");
 
+  // Load the courses once when the page opens
   useEffect(() => {
-    getCourses()
-      .then((data) => setCourses(data))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+    async function loadCourses() {
+      try {
+        const data = await getCourses();
+        setCourses(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadCourses();
   }, []);
 
-  // Only recalculate when the courses, filters or sorting change
-  const visibleCourses = useMemo(
-    () => sortCourses(courses.filter((course) => matchesFilters(course, filters)), sort),
-    [courses, filters, sort]
-  );
+  // The topics that exist in the courses, each one only once
+  const topics = [];
+  for (const course of courses) {
+    if (!topics.includes(course.topic)) {
+      topics.push(course.topic);
+    }
+  }
+  topics.sort();
+  const topicOptions = topics.map((t) => ({ value: t, label: capitalize(t) }));
 
-  const topics = useMemo(() => topicOptions(courses), [courses]);
+  // The search text without spaces at the start and end
+  const search = query.trim().toLowerCase();
 
-  function updateFilter(name, value) {
-    setFilters((current) => ({ ...current, [name]: value }));
+  // The courses that match the search and the filters
+  const visibleCourses = courses.filter((course) => {
+    const text =
+      `${course.title} ${course.description} ${course.topic}`.toLowerCase();
+    const minutes = course.durationMinutes;
+
+    if (search !== "" && !text.includes(search)) return false;
+    if (topic !== "" && course.topic !== topic) return false;
+    if (level !== "" && course.level !== level) return false;
+    if (duration === "short" && minutes >= 90) return false;
+    if (duration === "medium" && (minutes < 90 || minutes > 120)) return false;
+    if (duration === "long" && minutes <= 120) return false;
+    return true;
+  });
+
+  // "recommended" keeps the order from the database
+  if (sort === "shortest") {
+    visibleCourses.sort((a, b) => a.durationMinutes - b.durationMinutes);
+  }
+  if (sort === "longest") {
+    visibleCourses.sort((a, b) => b.durationMinutes - a.durationMinutes);
+  }
+  if (sort === "level") {
+    visibleCourses.sort(
+      (a, b) => levels.indexOf(a.level) - levels.indexOf(b.level),
+    );
   }
 
+  const hasFilters = search !== "" || topic !== "" || level !== "" || duration !== "";
   function clearFilters() {
-    setFilters(NO_FILTERS);
+    setQuery("");
+    setTopic("");
+    setLevel("");
+    setDuration("");
   }
 
-  const hasFilters = Object.values(filters).some((value) => value.trim() !== "");
-  const durationLabel = DURATION_OPTIONS.find((option) => option.value === filters.duration)?.label;
-  const scope = [filters.query.trim() && `“${filters.query.trim()}”`, toTitleCase(filters.topic), filters.level, durationLabel]
-    .filter(Boolean)
-    .join(" · ");
+  // The text above the results, e.g. "sankey" · Beginner
+  const scopeParts = [];
+  if (search !== "") scopeParts.push(`"${query.trim()}"`);
+  if (topic !== "") scopeParts.push(capitalize(topic));
+  if (level !== "") scopeParts.push(level);
+  if (duration !== "") {
+    scopeParts.push(
+      durationOptions.find((option) => option.value === duration).label,
+    );
+  }
+  const scope = hasFilters ? scopeParts.join(" · ") : "Self-paced · Hands-on";
 
-  const intro = !hasFilters
-    ? {
-        eyebrow: "The Highcharts toolkit, one skill at a time",
-        heading: "Explore Courses",
-        text: "Hands-on, practical courses for every skill level.",
-      }
-    : {
-        eyebrow: "Courses / Search",
-        heading: "Find your next skill",
-        text:
-          visibleCourses.length > 0
-            ? "Courses that match your search and filters."
-            : "We couldn’t find a course for this search yet.",
-      };
+    // e.g. "6 courses" or "3 courses found"
+  let countText = `${visibleCourses.length} courses`;
+  if (visibleCourses.length === 1) {
+    countText = "1 course";
+  }
+  if (hasFilters) {
+    countText += " found";
+  }
+
+  let introText = "Hands-on, practical courses for every skill level.";
+  if (hasFilters && visibleCourses.length > 0) {
+    introText = "Courses that match your search and filters.";
+  }
+  if (hasFilters && visibleCourses.length === 0) {
+    introText = "We couldn't find a course for this search yet.";
+  }
 
   return (
     <main className="academy">
-      <PageIntro eyebrow={intro.eyebrow} heading={intro.heading} text={intro.text} />
+      <header className="page-intro">
+        <p className="eyebrow">
+          {hasFilters ? "Courses / Search" : "The Highcharts toolkit, one skill at a time"}
+        </p>
+        <h1>{hasFilters ? "Find your next skill" : "Explore Courses"}</h1>
+        <p className="intro-text">{introText}</p>
+      </header>
 
       {loading && <p className="status-message">Loading courses…</p>}
 
       {error && (
-        <p className="status-message status-message--error" role="alert">
+        <p className="status-message error" role="alert">
           Could not load courses.
         </p>
       )}
@@ -100,54 +164,82 @@ function CourseCatalogue() {
       {!loading && !error && (
         <>
           {!hasFilters && (
-            <RecommendationBanner
-              title="Your first chart starts here"
-              text="New to Highcharts? Fundamentals takes you from setup to an interactive chart."
-              href="/courses/1"
-            />
+           <aside className="recommendation" aria-label="Recommendation">
+            <img src={recommendationIcon} alt="" className="recommendation-icon" />
+            <div className="recommendation-text">
+              <a href="/courses/1">Your first chart starts here</a>
+              <p>New to Highcharts? Fundamentals takes you from setup to an interactive chart.</p>
+            </div>
+           </aside>
           )}
 
-          <section className="search-and-filters" aria-label="Search and filter courses">
-            <SearchField value={filters.query} onChange={(value) => updateFilter("query", value)} />
+          <section
+            className="search-and-filters"
+            aria-label="Search and filter courses"
+          >
+            <div className="search-field">
+              <label htmlFor="course-search" className="visually-hidden">
+                Search courses
+              </label>
+              <img src={searchIcon} alt="" className="search-icon" />
+              <input
+                id="course-search"
+                type="search"
+                placeholder="Search courses"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+             />
+            </div>
             <div className="filter-controls">
               <FilterSelect
                 id="topic-filter"
                 label="Topic"
-                value={filters.topic}
-                options={topics}
-                onChange={(value) => updateFilter("topic", value)}
+                value={topic}
+                options={topicOptions}
+                onChange={setTopic}
               />
               <FilterSelect
                 id="level-filter"
                 label="Level"
-                value={filters.level}
-                options={LEVEL_OPTIONS}
-                onChange={(value) => updateFilter("level", value)}
+                value={level}
+                options={levelOptions}
+                onChange={setLevel}
               />
               <FilterSelect
                 id="duration-filter"
                 label="Duration"
-                value={filters.duration}
-                options={DURATION_OPTIONS}
-                onChange={(value) => updateFilter("duration", value)}
+                value={duration}
+                options={durationOptions}
+                onChange={setDuration}
               />
               {hasFilters && (
                 <Button variant="secondary" onClick={clearFilters}>
                   Clear all
                 </Button>
               )}
-              <SortSelect id="sort" value={sort} options={SORT_OPTIONS} onChange={setSort} />
-            </div>
+             <div className="sort-select">
+               <label htmlFor="sort">Sort:</label>
+               <select id="sort" value={sort} onChange={(event) => setSort(event.target.value)}>
+                 {sortOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                   {option.label}
+                  </option>
+              ))}
+            </select>
+            <img src={chevronIcon} alt="" className="select-chevron" />
+           </div>
+          </div>
           </section>
 
-          <ResultsSummary
-            count={visibleCourses.length}
-            scope={scope || "Self-paced · Hands-on"}
-            found={hasFilters}
-          />
+          <div className="results-summary">
+            <p className="results-count" role="status">
+              {countText}
+            </p>
+            <p className="results-scope">{scope}</p>
+          </div>
 
           <section className="course-section" aria-labelledby="courses-heading">
-            {/* Hidden h2 keeps the heading order h1 → h2 → h3 for screen readers */}
+            {/* Hidden heading so screen readers get the order h1, h2, h3 */}
             <h2 id="courses-heading" className="visually-hidden">
               Courses
             </h2>
@@ -159,12 +251,16 @@ function CourseCatalogue() {
                 ))}
               </div>
             ) : (
-              <EmptyState
-                title="No courses match your search"
-                text="Try another search word or remove a filter to see more courses."
-                actionLabel="Clear filters"
-                onAction={clearFilters}
-              />
+              <div className="empty-state">
+                <div className="empty-icon">
+                   <img src={searchIcon} alt="" />
+                </div>
+                <h3>No courses match your search</h3>
+                <p>Try another search word or remove a filter to see more courses.</p>
+                <Button variant="secondary" onClick={clearFilters}>
+                  Clear filters
+                </Button>
+              </div>
             )}
           </section>
 
@@ -174,8 +270,9 @@ function CourseCatalogue() {
                 `All ${visibleCourses.length} results shown. Clear filters to explore more courses.`
               ) : (
                 <>
-                  You’re viewing all {courses.length} courses. Not sure where to start? Explore your{" "}
-                  <a href="/learning-path">Learning Path</a>.
+                  You're viewing all {courses.length} courses. Not sure where to
+                  start? Explore your <a href="/learning-path">Learning Path</a>
+                  .
                 </>
               )}
             </p>

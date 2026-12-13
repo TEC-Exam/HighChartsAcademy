@@ -1,68 +1,66 @@
+import logoMark from "../assets/icons/logo-mark.svg";
 import "./Header.css";
 
-const NAV_ITEMS = [
-  { label: "Courses", href: "/" },
-  { label: "Learning Path", href: "/learning-path" },
-  { label: "My Learning", href: "/my-learning" },
-];
-
-// "Courses" is also active on a course details page (/courses/1)
-function isActive(href, path) {
-  if (href === "/") return path === "/" || path.startsWith("/courses");
-  return path.startsWith(href);
-}
-
-/*
- * Header – matches "Academy Header" (Desktop Nav / Tablet Nav / Mobile Nav) and "Main Navigation" in Figma.
- * minimal = only the logo (used on the log in / Get started pages, like the Get Started frames).
- * step = shows "2 / 3" on the right during Get started.
- */
+// minimal = only the logo, used on the Get started and log in pages
+// step = which step of Get started we are on (1, 2 or 3)
 function Header({ path, minimal = false, step }) {
+  // "Courses" is active on the catalogue and on every course page
+  const onCourses = path === "/" || path.startsWith("/courses");
+
   return (
     <header className="header">
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
 
-      <div className="header__inner">
-        <a className="header__logo" href="/" aria-label="Highcharts Academy, go to courses">
-          <svg className="header__mark" viewBox="0 0 26 28" aria-hidden="true">
-            <path d="M0 21L8 10L15 16L26 0V28H0V21Z" />
-          </svg>
-          <span className="header__wordmark" aria-hidden="true">
-            <span className="header__name">
+      <div className="header-inner">
+        <a className="logo" href="/">
+          <img src={logoMark} alt="" className="logo-mark" />
+          <span className="wordmark">
+            <span className="logo-name">
               <strong>Highcharts</strong> Academy
             </span>
-            <span className="header__by">by Highsoft</span>
+            <span className="logo-by">by Highsoft</span>
           </span>
         </a>
 
         {minimal && step && (
-          <span className="header__step" aria-label={`Step ${step} of 3`}>
-            {step} / 3
+          <span className="header-step">
+            <span className="visually-hidden">Step {step} of 3</span>
+            <span aria-hidden="true">{step} / 3</span>
           </span>
         )}
 
         {!minimal && (
           <>
-            <nav className="header__nav" aria-label="Main">
-              <ul className="header__nav-list">
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      className="header__nav-link"
-                      href={item.href}
-                      aria-current={isActive(item.href, path) ? "page" : undefined}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+            <nav className="main-nav" aria-label="Main">
+              <ul>
+                <li>
+                  <a href="/" aria-current={onCourses ? "page" : undefined}>
+                    Courses
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/learning-path"
+                    aria-current={path === "/learning-path" ? "page" : undefined}
+                  >
+                    Learning Path
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/my-learning"
+                    aria-current={path === "/my-learning" ? "page" : undefined}
+                  >
+                    My Learning
+                  </a>
+                </li>
               </ul>
             </nav>
 
-            {/* Test user until real login exists (docs/decisions.md, ADR 006) */}
-            <span className="header__avatar" role="img" aria-label="Signed in as Markus">
+            {/* Test user until real login exists */}
+            <span className="avatar" role="img" aria-label="Signed in as Markus">
               ML
             </span>
           </>

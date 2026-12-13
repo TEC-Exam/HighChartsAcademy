@@ -1,4 +1,4 @@
-/* Filter select – matches "Filter Selector" in Figma */
+/* Filter dropdown */
 
 .filter-select {
   position: relative;
@@ -6,9 +6,8 @@
   align-items: center;
 }
 
-.filter-select__control {
+.filter-select select {
   appearance: none;
-  field-sizing: content; /* as wide as the chosen option, like Figma */
   min-height: 48px;
   padding: var(--space-12) 40px var(--space-12) var(--space-16);
   background: var(--color-background-surface);
@@ -19,25 +18,17 @@
   cursor: pointer;
 }
 
-.filter-select__chevron {
+.filter-select .select-chevron {
   position: absolute;
   right: var(--space-16);
   width: 16px;
   height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  color: var(--color-text-secondary);
-  pointer-events: none; /* clicks go through to the select */
+  pointer-events: none;
 }
 
-/* Selected state: a filter value is chosen */
-.filter-select--selected .filter-select__control {
+/* When a filter is chosen */
+.filter-select.selected select {
   background: var(--color-background-brand-subtle);
   border-color: var(--color-border-focus);
-  color: var(--color-text-link);
-}
-
-.filter-select--selected .filter-select__chevron {
   color: var(--color-text-link);
 }

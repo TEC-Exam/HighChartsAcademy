@@ -1,10 +1,10 @@
-/* Footer – matches "Footer" in Figma */
+/* Footer */
 
 .footer {
   border-top: 1px solid var(--color-border-default);
 }
 
-.footer__inner {
+.footer-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -17,11 +17,11 @@
   color: var(--color-text-secondary);
 }
 
-.footer__copyright {
+.footer-inner p {
   margin: 0;
 }
 
-.footer__links {
+.footer-links {
   display: flex;
   gap: var(--space-8);
   margin: 0;
@@ -30,37 +30,25 @@
 }
 
 /* "·" between the links */
-.footer__links li + li::before {
+.footer-links li + li::before {
   content: "·";
   margin-right: var(--space-8);
 }
 
-/* Links get extra height so they are easy to tap (WCAG 2.5.8: at least 24 × 24 px) */
-.footer__links a {
+/* At least 24 px high so the links are easy to tap */
+.footer-links a {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  padding: 2px 0;
   color: inherit;
 }
 
-.footer__links a:hover {
+.footer-links a:hover {
   color: var(--color-text-primary);
 }
 
 @media (min-width: 640px) {
-  .footer__inner {
+  .footer-inner {
     padding-inline: var(--space-32);
   }
-}
-
-/* Keep the footer at the bottom of the window on short pages */
-#root {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-#main-content {
-  flex: 1;
 }

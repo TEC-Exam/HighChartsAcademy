@@ -1,5 +1,4 @@
-/* Layout for the course details page – matches "Course Details" in Figma.
-   The page margins come from .academy in CourseCatalogue.css. */
+/* Course details page. The page margins come from .academy in CourseCatalogue.css */
 
 .course-overview {
   display: flex;
@@ -9,23 +8,23 @@
   max-width: 720px;
 }
 
-.course-overview__title,
-.course-overview__description,
-.course-overview__note {
+.course-overview h1,
+.course-description,
+.course-note {
   margin: 0;
 }
 
-.course-overview__facts {
+.course-facts {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8);
 }
 
-.course-overview__description {
+.course-description {
   color: var(--color-text-secondary);
 }
 
-.course-overview__note {
+.course-note {
   font: var(--font-body-small);
   color: var(--color-text-secondary);
 }
@@ -36,24 +35,24 @@
   gap: var(--space-16);
 }
 
-.course-content__title {
+.course-content h2 {
   margin: 0;
   font: var(--font-h3);
 }
 
-.course-content__summary {
+.content-summary {
   margin: 0;
   color: var(--color-text-secondary);
 }
 
-.course-content__modules {
+.module-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
 }
 
-/* Success message after enrolling or leaving */
-.status-message--success {
+/* Green message after enrolling or leaving */
+.status-message.success {
   padding: var(--space-12) var(--space-16);
   color: var(--color-feedback-success-text);
   background: var(--color-feedback-success-bg);
@@ -61,8 +60,165 @@
   border-radius: var(--radius-md);
 }
 
-/* Disabled buttons while saving */
-.button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+/* Breadcrumb */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
+
+/* "/" between the items */
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: var(--space-8);
+  color: var(--color-text-muted);
+}
+
+.breadcrumb a {
+  color: var(--color-text-link);
+}
+
+/* Fact tags, e.g. "1h 30m" or "4 modules" */
+
+.fact-tag {
+  display: inline-block;
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-full);
+  font: var(--font-label);
+  background: var(--color-background-brand-subtle);
+  color: var(--color-text-link);
+}
+
+.fact-tag.success {
+  background: var(--color-feedback-success-bg);
+  color: var(--color-feedback-success-text);
+}
+
+/* Next lesson card, shown when enrolled */
+
+.next-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.next-lesson-label {
+  align-self: flex-start;
+  margin: 0;
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-full);
+  background: var(--color-background-brand-subtle);
+  font: var(--font-label);
+  color: var(--color-text-link);
+}
+
+.next-lesson h2 {
+  margin: 0;
+  font: var(--font-h3);
+}
+
+.next-lesson-module {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.progress-label {
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
+
+.next-lesson progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--color-action-primary);
+}
+
+.next-lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+/* "Leave course" is a quiet text button */
+.leave-button {
+  min-height: 48px;
+  padding: 0 var(--space-8);
+  border: 0;
+  background: transparent;
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.leave-button:hover {
+  color: var(--color-text-primary);
+}
+
+/* Call to action at the bottom of the page */
+
+.cta-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  background: var(--color-background-brand-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.cta-banner h2 {
+  margin: 0;
+  font: var(--font-h3);
+}
+
+.cta-banner p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* "What you'll learn" box */
+
+.learn-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 720px;
+  padding: var(--space-24);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.learn-box h2 {
+  margin: 0;
+  font: var(--font-h4);
+}
+
+.learn-box ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A check mark in front of each learning outcome */
+.learn-box li::before {
+  content: "✓";
+  margin-right: var(--space-8);
+  color: var(--color-feedback-success-text);
 }

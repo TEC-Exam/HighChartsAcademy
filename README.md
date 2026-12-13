@@ -100,6 +100,8 @@ http://localhost:5173
 Both servers must be running for the course
 catalogue to load data.
 
+**After pulling changes:** if `backend/data/schema.sql` or `seed.js` has changed, delete `backend/data/academy.db` and start the backend again. The database is then created with the new tables.
+
 ## API Endpoints
 
 ### GET /api/courses

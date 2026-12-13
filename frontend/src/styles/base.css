@@ -54,3 +54,37 @@ pre {
   white-space: nowrap;
   border: 0;
 }
+
+/* Keep the footer at the bottom of the window on short pages */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#main-content {
+  flex: 1;
+}
+
+/* The skip link moves focus here, so the whole page needs no focus ring */
+#main-content:focus {
+  outline: none;
+}
+
+/* Skip link: hidden until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 10;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+  font: var(--font-label);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

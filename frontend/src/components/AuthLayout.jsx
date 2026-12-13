@@ -1,21 +1,19 @@
 import "./AuthLayout.css";
 
-/*
- * AuthLayout – the two-column layout from the "Get Started" frames in Figma:
- * a brand panel on the left and the form on the right. On small screens the form comes first.
- */
+// Used on the Create account and Log in pages:
+// the form, and a purple panel about the Academy (on the left on desktop).
 function AuthLayout({ children }) {
   return (
     <main className="auth-layout">
-      <div className="auth-layout__form">{children}</div>
+      <div className="auth-content">{children}</div>
 
-      <aside className="auth-layout__panel" aria-label="About Highcharts Academy">
-        <p className="auth-layout__eyebrow">Learn. Build. Visualize.</p>
-        <p className="auth-layout__headline">From your first chart to your next big idea.</p>
-        <p className="auth-layout__text">
+      <aside className="auth-panel" aria-label="About Highcharts Academy">
+        <p className="auth-eyebrow">Learn. Build. Visualize.</p>
+        <p className="auth-headline">From your first chart to your next big idea.</p>
+        <p className="auth-panel-text">
           Practical courses. Real code. Clear progress. Learn Highcharts one useful skill at a time.
         </p>
-        <ul className="auth-layout__benefits">
+        <ul className="auth-benefits">
           <li>Hands-on exercises</li>
           <li>At your own pace</li>
         </ul>

@@ -1,64 +1,94 @@
-import { useState } from "react";
-import StepProgress from "../components/StepProgress";
+import { useEffect, useState } from "react";
+import { getOnboardingOptions } from "../services/api";
 import ChoiceCard from "../components/ChoiceCard";
 import Button from "../components/Button";
-import { ROLES, loadOnboarding, saveOnboarding } from "../utils/onboarding";
+import arrowIcon from "../assets/icons/arrow-right.svg";
 import "./Onboarding.css";
 
-/* Get started, step 2 of 3 – matches "Role Selection" in Figma. */
+// Get started, step 2 of 3: choose a role.
+// The choice is only kept in this browser tab (sessionStorage). Nothing is sent to the server.
 function RoleSelectionPage() {
-  const [data, setData] = useState(loadOnboarding);
-  const selected = ROLES.find((role) => role.value === data.role);
+  const [roles, setRoles] = useState([]);
+  const [error, setError] = useState(false);
+  const [role, setRole] = useState(sessionStorage.getItem("role") || "");
+
+  // Load the roles from the database when the page opens
+  useEffect(() => {
+    async function loadRoles() {
+      try {
+        const data = await getOnboardingOptions();
+        setRoles(data.roles);
+      } catch {
+        setError(true);
+      }
+    }
+    loadRoles();
+  }, []);
 
   function chooseRole(event) {
-    const next = { ...data, role: event.target.value };
-    setData(next);
-    saveOnboarding(next);
+    setRole(event.target.value);
+    sessionStorage.setItem("role", event.target.value);
   }
+
+  const selected = roles.find((r) => r.value === role);
 
   return (
     <main className="academy">
-      <header className="onboarding__intro">
-        <p className="onboarding__eyebrow">Step 2 of 3 · Your role</p>
-        <h1 className="onboarding__heading">Let’s personalize your learning</h1>
-        <p className="onboarding__text">What best describes you? We’ll suggest a useful place to start.</p>
-        <StepProgress current={2} />
+      <header className="onboarding-intro">
+        <p className="eyebrow">Step 2 of 3 · Your role</p>
+        <h1>Let's personalize your learning</h1>
+        <p className="onboarding-text">
+          What best describes you? We'll suggest a useful place to start.
+        </p>
+        <ol className="step-progress" aria-label="Progress">
+          <li className="done">✓ Account</li>
+          <li className="done" aria-current="step">
+            ✓ Your role
+          </li>
+          <li>03 Interests</li>
+        </ol>
       </header>
 
-      <fieldset className="onboarding__choices">
+      {error && (
+        <p className="status-message error">Could not load the roles.</p>
+      )}
+
+      <fieldset className="choices">
         <legend className="visually-hidden">Choose your role</legend>
-        <div className="onboarding__grid onboarding__grid--roles">
-          {ROLES.map((role) => (
+        <div className="choice-grid roles">
+          {roles.map((r) => (
             <ChoiceCard
-              key={role.value}
+              key={r.value}
               type="radio"
               name="role"
-              value={role.value}
-              checked={data.role === role.value}
+              value={r.value}
+              checked={role === r.value}
               onChange={chooseRole}
-              icon={role.icon}
-              title={role.label}
-              description={role.description}
+              icon={r.icon}
+              title={r.label}
+              description={r.description}
+              layout="tile"
             />
           ))}
         </div>
       </fieldset>
 
-      <p className="onboarding__selected" aria-live="polite">
+      <p className="selected-text" role="status">
         {selected
           ? `Selected: ${selected.label}. You can change your role later in your profile.`
           : "Choose the role that fits you best, or skip this step."}
       </p>
 
-      <div className="onboarding__actions">
+      <div className="onboarding-actions">
         <Button href="/get-started" variant="secondary">
           Back
         </Button>
-        <div className="onboarding__forward">
-          <a className="onboarding__skip" href="/get-started/interests">
+        <div className="onboarding-forward">
+          <a className="skip-step" href="/get-started/interests">
             Skip for now
           </a>
-          <Button href="/get-started/interests" showIcon>
+          <Button href="/get-started/interests">
+            <img src={arrowIcon} alt="" />
             Continue
           </Button>
         </div>

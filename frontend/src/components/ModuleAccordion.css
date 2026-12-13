@@ -1,4 +1,4 @@
-/* Module accordion – matches "Module Row" and "Lesson Row" in Figma */
+/* Module that opens and closes, with its lessons */
 
 .module {
   background: var(--color-background-surface);
@@ -6,61 +6,58 @@
   border-radius: var(--radius-md);
 }
 
-.module__summary {
+.module summary {
   display: flex;
   align-items: center;
   gap: var(--space-12);
-  width: 100%;
   padding: var(--space-16);
-  border: 0;
   border-radius: var(--radius-md);
-  background: transparent;
-  font: inherit;
-  color: inherit;
-  text-align: left;
   cursor: pointer;
+  list-style: none; /* removes the browser's own triangle */
 }
 
-.module__summary:hover {
+/* Removes the triangle in Safari */
+.module summary::-webkit-details-marker {
+  display: none;
+}
+
+.module summary:hover {
   background: var(--color-background-subtle);
 }
 
-.module__number {
+.module-number {
   font: var(--font-code);
   color: var(--color-text-link);
 }
 
-.module__info {
+.module-info {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-.module__title {
+.module-title {
   font: var(--font-label);
   color: var(--color-text-primary);
 }
 
-.module__meta {
+.module-meta {
   font: var(--font-body-small);
   color: var(--color-text-secondary);
 }
 
-.module__chevron {
+.module-chevron {
   width: 20px;
   height: 20px;
-  fill: none;
-  stroke: var(--color-text-link);
-  stroke-width: 1.5;
-  transition: transform var(--motion-fast) ease;
 }
 
-.module__chevron--open {
+/* Turn the arrow up when the module is open */
+.module[open] .module-chevron {
   transform: rotate(180deg);
 }
 
-.module__lessons {
+.lesson-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -69,21 +66,20 @@
   list-style: none;
 }
 
-.lesson {
+.lesson-list li {
   display: flex;
   align-items: center;
   gap: var(--space-12);
   padding: var(--space-12);
-  border-radius: var(--radius-md);
   font: var(--font-body-small);
   color: var(--color-text-secondary);
 }
 
-.lesson__icon {
-  width: 18px;
-  height: 18px;
+/* Small grey circle in front of each lesson */
+.lesson-icon {
+  width: 13px;
+  height: 13px;
   flex-shrink: 0;
-  fill: none;
-  stroke: var(--color-text-muted);
-  stroke-width: 1.5;
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: 50%;
 }
