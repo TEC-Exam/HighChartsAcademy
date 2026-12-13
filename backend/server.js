@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const coursesRouter = require("./routes/courses");
 const onboardingRouter = require("./routes/onboarding");
+const lessonsRouter = require("./routes/lessons");
 
 const app = express();
 const PORT = 3000;
@@ -13,6 +14,7 @@ app.use(express.json());
 // Routes
 app.use("/api/courses", coursesRouter);
 app.use("/api/onboarding", onboardingRouter);
+app.use("/api/lessons", lessonsRouter);
 
 // Start server
 app.listen(PORT, () => {
