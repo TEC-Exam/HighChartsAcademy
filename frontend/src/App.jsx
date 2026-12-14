@@ -8,6 +8,7 @@ import RoleSelectionPage from "./pages/RoleSelectionPage";
 import InterestsPage from "./pages/InterestsPage";
 import ComingSoon from "./pages/ComingSoon";
 import LessonCompletion from "./pages/LessonCompletion";
+import LearningPath from "./pages/LearningPath";
 
 //Chooses whitch page to show based on the URL
 function getPage(path) { 
@@ -18,7 +19,8 @@ function getPage(path) {
     if (path === "/get-started/role") return <RoleSelectionPage />;
     if (path === "/get-started/interests") return <InterestsPage />;
     if (path === "/login") return <LoginPage />;
-    if (path === "/learning-path") return <ComingSoon title="Learning Path" />;
+    if (path === "/learning-path") return <LearningPath />;
+    if (path === "/edit-interests") return <InterestsPage editMode={true} />;
     if (path === "/my-learning") return <ComingSoon title="My Learning" />;
 
      // "/courses/1/lessons/3/complete" becomes ["", "courses", "1", "lessons", "3", "complete"]

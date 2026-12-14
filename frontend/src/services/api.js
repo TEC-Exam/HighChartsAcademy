@@ -72,3 +72,14 @@ export async function completeLesson(lessonId) {
 
   return response.json();
 }
+
+// Gets the user's enrolled courses with progress and next lesson
+export async function getMyLearning() {
+  const response = await fetch(`${BASE_URL}/api/my-learning`);
+
+  if (!response.ok) {
+    throw new Error("Could not load your learning progress");
+  }
+
+  return response.json();
+}
