@@ -8,6 +8,7 @@ import RoleSelectionPage from "./pages/RoleSelectionPage";
 import InterestsPage from "./pages/InterestsPage";
 import ComingSoon from "./pages/ComingSoon";
 import LessonCompletion from "./pages/LessonCompletion";
+import LessonReader from "./pages/LessonReader";
 import LearningPath from "./pages/LearningPath";
 import ProfilePage from "./pages/ProfilePage";
 
@@ -37,7 +38,7 @@ function getPage(path) {
   }
 
   if (parts[1] === "courses" && parts[3] === "lessons") {
-    return <ComingSoon title="Lesson" />;
+    return <LessonReader courseId={parts[2]} lessonId={parts[4]} />;
   }
 
   if (parts[1] === "courses" && parts[2]) {

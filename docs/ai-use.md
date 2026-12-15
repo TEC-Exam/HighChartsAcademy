@@ -64,4 +64,22 @@ What I did myself:
 - Added the code to the files and read through what each part does
 - Chose the lesson text from our Figma prototype
 - Tested the endpoint in the browser, including `400` and `404`
+<<<<<<< HEAD
+
+## Maja: Learn and practice (lesson reader), 15 December 2026
+
+Tool: Claude (Anthropic)
+
+What Claude helped with:
+- Wrote the code for the lesson reader (`LessonReader.jsx` and `LessonReader.css`) and the chart (`LessonChart.jsx` and `LessonChart.css`), based on our Figma prototype
+- Wrote the changes in `api.js`, `App.jsx`, `ModuleAccordion.jsx` and `seed.js`
+- Suggested the text for `architecture.md` and this section
+- Found out that I was working in two copies of the project
+
+What I did myself:
+- Decided that the chart from Figma should be in the lesson
+- Added the code to the project and installed Highcharts
+- Tested the page in the browser
+=======
+>>>>>>> origin/main
 >>>>>>> origin/main

@@ -145,6 +145,7 @@ const sampleInterests = [
 // Lesson texts from the Lesson reader in Figma.
 // Format: an empty line between blocks, "## " for headings,
 // ~~~ before and after code, and "> " for the key takeaway.
+// [chart] shows the chart from LessonChart.jsx in the frontend.
 // Lessons that are not listed here get "Lesson content coming soon."
 const lessonContent = {
   "Configuring Axes and Series": `Give your data a clear frame of reference. In this lesson, you’ll label a chart’s axes and understand how Highcharts turns a series into visible data.
@@ -161,6 +162,8 @@ yAxis: {
   title: { text: 'Units' }
 }
 ~~~
+
+[chart]
 
 ## One series, one set of values
 

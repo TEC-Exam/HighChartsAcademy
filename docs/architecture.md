@@ -31,6 +31,7 @@ flowchart LR
 | --- | --- |
 | `/` | Course catalogue with search, filters and sorting |
 | `/courses/:id` | Course details. You can enroll and leave here |
+| `/courses/:id/lessons/:lessonId` | Lesson reader with the lesson text, a chart and the course menu. You can mark the lesson as complete here |
 | `/get-started`, `/get-started/role`, `/get-started/interests` | Create account, choose role, choose interests |
 | `/login` | Log in |
 <<<<<<< HEAD
@@ -122,7 +123,7 @@ erDiagram
 
 `ROLES` and `INTERESTS` are separate tables with the choices for Get started.
 `COURSES.path_position` is the order of the courses in Learning Path (1 to 6).
-`LESSONS.content` is the lesson text. Blocks are separated by an empty line, `## ` starts a heading, `~~~` goes before and after code, and `> ` starts the key takeaway.
+`LESSONS.content` is the lesson text. Blocks are separated by an empty line, `## ` starts a heading, `~~~` goes before and after code, and `> ` starts the key takeaway. `[chart]` shows the Highcharts chart from `LessonChart.jsx`.
 
 ## Privacy
 
@@ -134,12 +135,17 @@ erDiagram
 ## Not built yet
 
 <<<<<<< HEAD
+- The hands-on exercise page
+- Lesson text for the other lessons (they show "Lesson content coming soon.")
+=======
+<<<<<<< HEAD
 
 - Lesson reader and hands-on exercises
 - The My Learning page (the backend for My Learning is done)
 - Real login
 =======
 - The Lesson reader page (the backend for lessons is done)
+>>>>>>> origin/main
 - The My Learning and Learning Path pages (the backend for My Learning is done)
 - Real login
 - On My profile: learning preferences, account & security, and privacy & data

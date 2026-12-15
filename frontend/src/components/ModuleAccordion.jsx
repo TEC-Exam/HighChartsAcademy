@@ -3,7 +3,8 @@ import "./ModuleAccordion.css";
 
 // One module that opens and closes.
 // <details> handles opening, closing, keyboard and screen readers for us.
-function ModuleAccordion({ module, number, defaultOpen }) {
+// courseId and activeLessonId are only used in the lesson reader, where the lessons are links.
+function ModuleAccordion({ module, number, defaultOpen, courseId, activeLessonId }) {
   const lessonText =
     module.lessons.length === 1 ? "1 lesson" : `${module.lessons.length} lessons`;
 
@@ -41,7 +42,16 @@ function ModuleAccordion({ module, number, defaultOpen }) {
         {module.lessons.map((lesson) => (
           <li key={lesson.id} className={lesson.completed ? "done" : ""}>
             <span className="lesson-icon"></span>
-            {lesson.title}
+            {courseId ? (
+              <a
+                href={`/courses/${courseId}/lessons/${lesson.id}`}
+                aria-current={lesson.id === activeLessonId ? "page" : undefined}
+              >
+                {lesson.title}
+              </a>
+            ) : (
+              lesson.title
+            )}
             {lesson.completed && <span className="visually-hidden"> (completed)</span>}
           </li>
         ))}
