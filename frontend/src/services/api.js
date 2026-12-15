@@ -72,3 +72,16 @@ export async function completeLesson(lessonId) {
 
   return response.json();
 }
+
+// Gets one lesson. Returns null if the lesson does not exist
+export async function getLesson(id) {
+  const response = await fetch(`${BASE_URL}/api/lessons/${id}`);
+
+  if (response.status === 404) {
+    return null;
+  }
+  if (!response.ok) {
+    throw new Error("Could not load lesson");
+  }
+  return response.json();
+}

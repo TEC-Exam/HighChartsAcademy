@@ -1,0 +1,162 @@
+/* Lesson reader. The page margins come from .academy in CourseCatalogue.css */
+
+/* Mobile and tablet: one column, with the menu below the text */
+.lesson-columns {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.content-link {
+  padding: var(--space-16);
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font: var(--font-label);
+  text-decoration: none;
+}
+
+/* Lesson text */
+
+.lesson-article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  min-width: 0; /* stops long code lines from making the page too wide */
+}
+
+.lesson-article h1,
+.lesson-article h2,
+.lesson-article p {
+  margin: 0;
+}
+
+.lesson-article h2 {
+  margin-top: var(--space-8);
+  font: var(--font-h3);
+}
+
+.lesson-article p {
+  color: var(--color-text-secondary);
+}
+
+.lesson-article .lesson-tag {
+  padding: 6px var(--space-12);
+  border-radius: var(--radius-sm);
+  background: var(--color-background-brand-subtle);
+  font: var(--font-label);
+  color: var(--color-text-link);
+}
+
+.lesson-code {
+  width: 100%;
+  margin: 0;
+  padding: var(--space-16);
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-background-code);
+  color: var(--color-text-code);
+}
+
+.key-takeaway {
+  width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  background: var(--color-feedback-info-bg);
+}
+
+.lesson-article .key-takeaway p {
+  font: var(--font-body-small);
+  color: var(--color-feedback-info-text);
+}
+
+.lesson-article .key-takeaway .key-takeaway-title {
+  margin-bottom: var(--space-4);
+  font: var(--font-label);
+}
+
+.lesson-article .status-message.error {
+  color: var(--color-feedback-error-text);
+}
+
+.lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.lesson-article .lesson-note {
+  font: var(--font-body-small);
+}
+
+/* Menu with modules and lessons */
+
+.course-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.course-menu h2 {
+  margin: 0;
+  font: var(--font-h3);
+}
+
+/* Text to the left, percent to the right, and the bar below */
+.menu-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-8);
+  font: var(--font-body-small);
+  color: var(--color-text-secondary);
+}
+
+.menu-progress progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 8px;
+  accent-color: var(--color-action-primary);
+}
+
+.course-menu .lesson-list a {
+  flex: 1;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.course-menu .lesson-list a:hover {
+  text-decoration: underline;
+}
+
+/* The lesson we are reading now */
+.course-menu .lesson-list a[aria-current="page"] {
+  font-weight: 600;
+  color: var(--color-text-link);
+}
+
+.course-menu .lesson-list li:has(a[aria-current="page"]) {
+  border-radius: var(--radius-md);
+  background: var(--color-background-brand-subtle);
+}
+
+/* Desktop: the menu to the left and the text to the right */
+@media (min-width: 1024px) {
+  .lesson-columns {
+    grid-template-columns: 280px 1fr;
+    align-items: start;
+  }
+
+  .content-link {
+    display: none;
+  }
+
+  .course-menu {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lesson-article {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

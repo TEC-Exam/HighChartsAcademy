@@ -1,0 +1,7 @@
+/* White box around the chart */
+.lesson-chart {
+  width: 100%;
+  padding: var(--space-16);
+  background: var(--color-background-surface);
+  border-radius: var(--radius-md);
+}
