@@ -9,21 +9,29 @@ import InterestsPage from "./pages/InterestsPage";
 import ComingSoon from "./pages/ComingSoon";
 import LessonCompletion from "./pages/LessonCompletion";
 import LearningPath from "./pages/LearningPath";
+import ProfilePage from "./pages/ProfilePage";
 
-//Chooses whitch page to show based on the URL
-function getPage(path) { 
+// Use the colour mode the user chose on the profile page
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme) {
+  document.documentElement.dataset.theme = savedTheme;
+}
+
+// Chooses which page to show based on the URL
+function getPage(path) {
   // "/courses/3" becomes ["", "courses", "3"]
   const parts = path.split("/");
 
-    if (path === "/get-started") return <CreateAccountPage />;
-    if (path === "/get-started/role") return <RoleSelectionPage />;
-    if (path === "/get-started/interests") return <InterestsPage />;
-    if (path === "/login") return <LoginPage />;
-    if (path === "/learning-path") return <LearningPath />;
-    if (path === "/edit-interests") return <InterestsPage editMode={true} />;
-    if (path === "/my-learning") return <ComingSoon title="My Learning" />;
+  if (path === "/get-started") return <CreateAccountPage />;
+  if (path === "/get-started/role") return <RoleSelectionPage />;
+  if (path === "/get-started/interests") return <InterestsPage />;
+  if (path === "/edit-interests") return <InterestsPage editMode={true} />;
+  if (path === "/login") return <LoginPage />;
+  if (path === "/learning-path") return <LearningPath />;
+  if (path === "/my-learning") return <ComingSoon title="My Learning" />;
+  if (path === "/profile") return <ProfilePage />;
 
-     // "/courses/1/lessons/3/complete" becomes ["", "courses", "1", "lessons", "3", "complete"]
+  // "/courses/1/lessons/3/complete" becomes ["", "courses", "1", "lessons", "3", "complete"]
   if (parts[1] === "courses" && parts[3] === "lessons" && parts[5] === "complete") {
     return <LessonCompletion courseId={parts[2]} lessonId={parts[4]} />;
   }
@@ -43,7 +51,7 @@ function App() {
   const path = window.location.pathname;
   const isAuthPage = path === "/login" || path.startsWith("/get-started");
 
-  //Witch step of Get Started we are on 
+  // Which step of Get started we are on
   const steps = {
     "/get-started": 1,
     "/get-started/role": 2,
@@ -62,4 +70,3 @@ function App() {
 }
 
 export default App;
-

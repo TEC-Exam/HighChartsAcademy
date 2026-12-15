@@ -14,6 +14,7 @@ What I did myself:
 - Read the learning outcomes and chose to use them
 - Updated `schema.sql`, `seed.js` and `server.js`
 
+<<<<<<< HEAD
 ## Sara: Keep growing (Learning Path frontend), 13–14 December 2026
 
 Tool: ChatGPT (OpenAI)
@@ -49,3 +50,18 @@ What I did myself:
 Reflection:
 
 Using AI as a development support tool allowed me to work through technical challenges while developing my own understanding of the implementation. I deliberately approached the process as a learning exercise rather than simply accepting generated solutions. Working incrementally helped me better understand how frontend components, API services, backend data and user interactions are connected.
+=======
+## Maja: Learn and practice (backend), 13 December 2026
+
+Tool: Claude (Anthropic)
+
+What Claude helped with:
+- Suggested the code for `GET /api/lessons/:id` (`lessonsRepository.js`, `lessonsController.js` and the new route in `routes/lessons.js`)
+- Suggested the format for the lesson text and how to add it in `seed.js`
+- Helped find and fix a missing bracket in `seed.js`
+
+What I did myself:
+- Added the code to the files and read through what each part does
+- Chose the lesson text from our Figma prototype
+- Tested the endpoint in the browser, including `400` and `404`
+>>>>>>> origin/main

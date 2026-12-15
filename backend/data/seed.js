@@ -142,6 +142,42 @@ const sampleInterests = [
   { value: "storytelling", label: "Data Storytelling", topic: "Data visualization", icon: "/icons/interest-data-storytelling.svg" },
 ];
 
+// Lesson texts from the Lesson reader in Figma.
+// Format: an empty line between blocks, "## " for headings,
+// ~~~ before and after code, and "> " for the key takeaway.
+// Lessons that are not listed here get "Lesson content coming soon."
+const lessonContent = {
+  "Configuring Axes and Series": `Give your data a clear frame of reference. In this lesson, you’ll label a chart’s axes and understand how Highcharts turns a series into visible data.
+
+## Start with the axes
+
+The xAxis defines your categories. The yAxis describes the values being measured. Here, each quarter is a category and the vertical axis measures units sold.
+
+~~~
+xAxis: {
+  categories: ['Q1', 'Q2', 'Q3', 'Q4']
+},
+yAxis: {
+  title: { text: 'Units' }
+}
+~~~
+
+## One series, one set of values
+
+A series groups related data points. The first number maps to Q1, the second to Q2, and so on. Name each series so the chart legend tells readers what it represents.
+
+~~~
+series: [{
+  name: 'Last year',
+  data: [1, 4, 3, 5]
+}]
+~~~
+
+> xAxis and yAxis define how your data is read and labeled. Get these right before styling anything else.
+
+Next, add another series to compare last year’s and this year’s values side by side.`,
+};
+
 function seed(db) {
   const insertCourse = db.prepare(
     "INSERT INTO courses (title, description, level, topic, duration, duration_minutes, cta_title, path_position) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
@@ -183,11 +219,12 @@ function seed(db) {
 
       course.modules.forEach((module, m) => {
         const moduleId = insertModule.run(courseId, module.title, m + 1).lastInsertRowid;
-        module.lessons.forEach((lessonTitle, l) => {
-          insertLesson.run(moduleId, lessonTitle, "Lesson content coming soon.", l + 1);
+               module.lessons.forEach((lessonTitle, l) => {
+          insertLesson.run(moduleId, lessonTitle, lessonContent[lessonTitle] || "Lesson content coming soon.", l + 1);
         });
       });
     }
+
 
     sampleRoles.forEach((role, r) => {
       insertRole.run(role.value, role.label, role.description, role.icon, r + 1);
@@ -198,7 +235,7 @@ function seed(db) {
     });
 
     // Test user until login is implemented
-    insertUser.run("Markus", "markus@example.com");
+        insertUser.run("Markus Larsen", "markus@example.com");
   });
 
   insertAll();

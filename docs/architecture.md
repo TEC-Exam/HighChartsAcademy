@@ -33,6 +33,7 @@ flowchart LR
 | `/courses/:id` | Course details. You can enroll and leave here |
 | `/get-started`, `/get-started/role`, `/get-started/interests` | Create account, choose role, choose interests |
 | `/login` | Log in |
+<<<<<<< HEAD
 | `/learning-path` | Recommended learning path with course progress, status and personal interests |
 | `/edit-interests` | Edit previously selected interests and return to Learning Path |
 
@@ -73,6 +74,10 @@ Changes to interests are saved immediately in `sessionStorage`. No new API endpo
 
 The selected interests personalize the information shown on Learning Path, but do not change the recommended course order.
 
+=======
+| `/courses/:id/lessons/:lessonId/complete` | Lesson completion: "Great job!", progress and the next lesson |
+| `/profile` | My profile: name, email and colour mode |
+>>>>>>> origin/main
 
 ## Backend (`backend`)
 
@@ -93,8 +98,11 @@ The selected interests personalize the information shown on Learning Path, but d
 | DELETE | `/api/courses/:id/enrollment` | Leave a course (`204`) |
 | GET | `/api/onboarding` | The roles and interests for Get started |
 | GET | `/api/my-learning` | The courses the user is enrolled in, with completed and total lessons and the next lesson |
+| GET | `/api/lessons/:id` | One lesson with its text, module, course and the ids of the previous and next lesson (`404` if it does not exist) |
+| POST | `/api/lessons/:id/completion` | Mark a lesson as completed for the test user (`201` first time, `200` if already completed) |
 
 Server errors return `500` with a short message. The details are only logged on the server, so users never see them.
+| GET | `/api/users/me` | The test user's name and email |
 
 ## Database
 
@@ -114,6 +122,7 @@ erDiagram
 
 `ROLES` and `INTERESTS` are separate tables with the choices for Get started.
 `COURSES.path_position` is the order of the courses in Learning Path (1 to 6).
+`LESSONS.content` is the lesson text. Blocks are separated by an empty line, `## ` starts a heading, `~~~` goes before and after code, and `> ` starts the key takeaway.
 
 ## Privacy
 
@@ -124,7 +133,14 @@ erDiagram
 
 ## Not built yet
 
+<<<<<<< HEAD
 
 - Lesson reader and hands-on exercises
 - The My Learning page (the backend for My Learning is done)
 - Real login
+=======
+- The Lesson reader page (the backend for lessons is done)
+- The My Learning and Learning Path pages (the backend for My Learning is done)
+- Real login
+- On My profile: learning preferences, account & security, and privacy & data
+>>>>>>> origin/main

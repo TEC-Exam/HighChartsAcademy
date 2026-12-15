@@ -83,3 +83,14 @@ export async function getMyLearning() {
 
   return response.json();
 }
+
+// Gets the name and email of the test user
+export async function getCurrentUser() {
+  const response = await fetch(`${BASE_URL}/api/users/me`);
+
+  if (!response.ok) {
+    throw new Error("Could not load the user");
+  }
+
+  return response.json();
+}
