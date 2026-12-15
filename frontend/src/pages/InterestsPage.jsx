@@ -7,7 +7,7 @@ import "./Onboarding.css";
 
 // Get started, step 3 of 3: choose interests.
 // The choices are only kept in this browser tab (sessionStorage). Nothing is sent to the server.
-function InterestsPage() {
+function InterestsPage({ editMode = false }) {
   const [interests, setInterests] = useState([]);
   const [roles, setRoles] = useState([]);
   const [courses, setCourses] = useState([]);
@@ -16,7 +16,7 @@ function InterestsPage() {
 
   // Load the interests, roles and courses when the page opens
   useEffect(() => {
-      async function loadData() {
+    async function loadData() {
       try {
         const options = await getOnboardingOptions();
         setInterests(options.interests);
@@ -84,16 +84,27 @@ function InterestsPage() {
   return (
     <main className="academy">
       <header className="onboarding-intro">
-        <p className="eyebrow">Step 3 of 3 · Your interests</p>
-        <h1>What would you like to learn?</h1>
-        <p className="onboarding-text">Pick a few topics, you can change this anytime.</p>
-        <ol className="step-progress" aria-label="Progress">
-          <li className="done">✓ Account</li>
-          <li className="done">✓ Your role</li>
-          <li className="done" aria-current="step">
-            ✓ Interests
-          </li>
-        </ol>
+        <p className="eyebrow">
+          {editMode ? "Your interests" : "Step 3 of 3 · Your interests"}
+        </p>
+
+        <h1>
+          {editMode ? "Edit your interests" : "What would you like to learn?"}
+        </h1>
+
+        <p className="onboarding-text">
+          Pick a few topics, you can change this anytime.
+        </p>
+
+        {!editMode && (
+          <ol className="step-progress" aria-label="Progress">
+            <li className="done">✓ Account</li>
+            <li className="done">✓ Your role</li>
+            <li className="done" aria-current="step">
+              ✓ Interests
+            </li>
+          </ol>
+        )}
       </header>
 
       {error && (
@@ -129,13 +140,21 @@ function InterestsPage() {
       </div>
 
       <div className="onboarding-actions">
-        <Button href="/get-started/role" variant="secondary">
-          Back
-        </Button>
-        <Button href={coursesHref}>
-          <img src={arrowIcon} alt="" />
-          Show courses
-        </Button>
+        {editMode ? (
+          <Button href="/learning-path">
+            Done
+          </Button>
+        ) : (
+          <>
+            <Button href="/get-started/role" variant="secondary">
+              Back
+            </Button>
+            <Button href={coursesHref}>
+              <img src={arrowIcon} alt="" />
+              Show courses
+            </Button>
+          </>
+        )}
       </div>
     </main>
   );

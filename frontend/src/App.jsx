@@ -8,6 +8,7 @@ import RoleSelectionPage from "./pages/RoleSelectionPage";
 import InterestsPage from "./pages/InterestsPage";
 import ComingSoon from "./pages/ComingSoon";
 import LessonCompletion from "./pages/LessonCompletion";
+import LearningPath from "./pages/LearningPath";
 import ProfilePage from "./pages/ProfilePage";
 
 // Use the colour mode the user chose on the profile page
@@ -24,8 +25,9 @@ function getPage(path) {
   if (path === "/get-started") return <CreateAccountPage />;
   if (path === "/get-started/role") return <RoleSelectionPage />;
   if (path === "/get-started/interests") return <InterestsPage />;
+  if (path === "/edit-interests") return <InterestsPage editMode={true} />;
   if (path === "/login") return <LoginPage />;
-  if (path === "/learning-path") return <ComingSoon title="Learning Path" />;
+  if (path === "/learning-path") return <LearningPath />;
   if (path === "/my-learning") return <ComingSoon title="My Learning" />;
   if (path === "/profile") return <ProfilePage />;
 
