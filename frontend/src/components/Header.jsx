@@ -60,9 +60,14 @@ function Header({ path, minimal = false, step }) {
             </nav>
 
             {/* Test user until real login exists */}
-            <span className="avatar" role="img" aria-label="Signed in as Markus">
+            <a
+              className="avatar"
+              href="/profile"
+              aria-label="My profile, signed in as Markus Larsen"
+              aria-current={path === "/profile" ? "page" : undefined}
+            >
               ML
-            </span>
+            </a>
           </>
         )}
       </div>

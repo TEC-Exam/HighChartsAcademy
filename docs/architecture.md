@@ -34,6 +34,51 @@ flowchart LR
 | `/courses/:id/lessons/:lessonId` | Lesson reader with the lesson text, a chart and the course menu. You can mark the lesson as complete here |
 | `/get-started`, `/get-started/role`, `/get-started/interests` | Create account, choose role, choose interests |
 | `/login` | Log in |
+<<<<<<< HEAD
+| `/learning-path` | Recommended learning path with course progress, status and personal interests |
+| `/edit-interests` | Edit previously selected interests and return to Learning Path |
+
+### Learning Path
+
+`LearningPath.jsx` uses three existing API endpoints:
+
+- `GET /api/courses` to load the courses and their recommended order.
+- `GET /api/my-learning` to load enrollments and lesson progress.
+- `GET /api/onboarding` to load available roles and interests.
+
+The courses are sorted by `pathPosition`. The total duration is calculated from `durationMinutes`.
+
+Course status and progress are calculated in the frontend using the number of completed and total lessons. A course can have one of five statuses:
+
+- Completed
+- Current course
+- In progress
+- Up next
+- Recommended next
+
+The first enrolled and unfinished course in the recommended order becomes the current course. If there is no current course, the first unfinished course is recommended.
+
+Course buttons link to the existing course details pages.
+
+The page uses existing components, icons and design tokens. It has two columns on desktop and one column on tablet and mobile, with support for light and dark mode.
+
+### Personalization and editing interests
+
+The selected role and interests are read from `sessionStorage` and displayed on Learning Path.
+
+The `/edit-interests` route reuses `InterestsPage.jsx` with an `editMode` prop.
+
+- In onboarding mode, the page shows the onboarding steps and links to the course catalogue.
+- In edit mode, the onboarding steps are hidden and the Done button returns the user to Learning Path.
+
+Changes to interests are saved immediately in `sessionStorage`. No new API endpoints or database tables are needed.
+
+The selected interests personalize the information shown on Learning Path, but do not change the recommended course order.
+
+=======
+| `/courses/:id/lessons/:lessonId/complete` | Lesson completion: "Great job!", progress and the next lesson |
+| `/profile` | My profile: name, email and colour mode |
+>>>>>>> origin/main
 
 ## Backend (`backend`)
 
@@ -58,6 +103,7 @@ flowchart LR
 | POST | `/api/lessons/:id/completion` | Mark a lesson as completed for the test user (`201` first time, `200` if already completed) |
 
 Server errors return `500` with a short message. The details are only logged on the server, so users never see them.
+| GET | `/api/users/me` | The test user's name and email |
 
 ## Database
 
@@ -83,11 +129,24 @@ erDiagram
 
 - There is one test user and no real login, so no passwords are stored.
 - Leaving a course deletes your progress in that course.
-- Your role and interests from Get started stay in the browser and are never sent to the server.
+- Your selected role and interests stay in the browser's sessionStorage and are never sent to the server.
+- Interests can be updated from Learning Path without repeating the Get started process.
 
 ## Not built yet
 
+<<<<<<< HEAD
 - The hands-on exercise page
 - Lesson text for the other lessons (they show "Lesson content coming soon.")
+=======
+<<<<<<< HEAD
+
+- Lesson reader and hands-on exercises
+- The My Learning page (the backend for My Learning is done)
+- Real login
+=======
+- The Lesson reader page (the backend for lessons is done)
+>>>>>>> origin/main
 - The My Learning and Learning Path pages (the backend for My Learning is done)
 - Real login
+- On My profile: learning preferences, account & security, and privacy & data
+>>>>>>> origin/main

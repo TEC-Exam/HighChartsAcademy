@@ -58,6 +58,7 @@
   background: var(--color-background-brand-subtle);
   color: var(--color-text-link);
   font: var(--font-label);
+  text-decoration: none;
 }
 
 /* "2 / 3" during Get started */
