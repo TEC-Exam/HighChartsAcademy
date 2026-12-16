@@ -1,0 +1,320 @@
+/* Learning Path layout */
+
+.learning-path-content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-24);
+    align-items: start;
+}
+
+.learning-path-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    min-width: 0;
+}
+
+.learning-path-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    min-width: 0;
+}
+
+/* Learning Path summary card */
+
+.learning-path-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+    padding: var(--space-32);
+    background: var(--color-background-brand-subtle);
+    border-radius: var(--radius-lg);
+}
+
+.learning-path-summary h2 {
+    margin: 0;
+    font: var(--font-h3);
+    color: var(--color-text-primary);
+}
+
+.learning-path-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+}
+
+.learning-path-tags span {
+    padding: var(--space-4) var(--space-12);
+    background: var(--color-background-surface);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-full);
+    font: var(--font-label);
+}
+
+.learning-path-meta,
+.learning-path-summary-progress {
+    margin: 0;
+    font: var(--font-body-small);
+    color: var(--color-text-secondary);
+}
+
+/* Mobile layout */
+
+@media (max-width: 639px) {
+    .learning-path-summary {
+        padding: var(--space-24);
+    }
+
+    .learning-path-summary .button {
+        width: 100%;
+    }
+}
+
+/* Learning Path timeline */
+
+.learning-path-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.learning-path-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--space-16);
+    align-items: start;
+}
+
+/* Vertical timeline connector */
+
+.learning-path-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 40px;
+    bottom: calc(-1 * var(--space-24));
+    left: 19px;
+    width: 2px;
+    background: var(--color-border-default);
+}
+
+/* Numbered step circles */
+
+.learning-path-step-number {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-background-surface);
+    color: var(--color-text-secondary);
+    font: var(--font-label);
+}
+
+/* Course cards */
+
+.learning-path-course-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+    padding: var(--space-24);
+    background: var(--color-background-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+}
+
+.learning-path-course-card h3 {
+    margin: 0;
+    font: var(--font-h3);
+    color: var(--color-text-primary);
+}
+
+.learning-path-status {
+    margin: 0;
+    font: var(--font-label);
+    color: var(--color-text-secondary);
+}
+
+.learning-path-course-meta {
+    margin: 0;
+    font: var(--font-body-small);
+    color: var(--color-text-secondary);
+}
+
+.learning-path-course-description {
+    margin: 0;
+    font: var(--font-body);
+    color: var(--color-text-primary);
+}
+
+/* Current course */
+
+.learning-path-step.is-current .learning-path-step-number {
+    background: var(--color-action-primary);
+    border-color: var(--color-action-primary);
+    color: var(--color-text-inverse);
+}
+
+.learning-path-step.is-current .learning-path-course-card {
+    background: var(--color-background-brand-subtle);
+    border-color: var(--color-action-primary);
+}
+
+.learning-path-step.is-current .learning-path-status {
+    color: var(--color-text-link);
+}
+
+/* Completed course */
+
+.learning-path-step.is-completed .learning-path-step-number {
+    background: var(--color-feedback-success-bg);
+    border-color: var(--color-feedback-success-border);
+    color: var(--color-feedback-success-text);
+}
+
+.learning-path-step.is-completed .learning-path-status {
+    color: var(--color-feedback-success-text);
+}
+
+/* Course progress */
+
+.learning-path-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    width: 100%;
+}
+
+.learning-path-progress-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    font: var(--font-body-small);
+    color: var(--color-text-secondary);
+}
+
+.learning-path-progress progress {
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--color-progress-track);
+    overflow: hidden;
+}
+
+.learning-path-progress progress::-webkit-progress-bar {
+    background: var(--color-progress-track);
+    border-radius: var(--radius-full);
+}
+
+.learning-path-progress progress::-webkit-progress-value {
+    background: var(--color-progress-fill);
+    border-radius: var(--radius-full);
+}
+
+.learning-path-progress progress::-moz-progress-bar {
+    background: var(--color-progress-fill);
+    border-radius: var(--radius-full);
+}
+
+/* Mobile course cards */
+
+@media (max-width: 639px) {
+    .learning-path-step {
+        gap: var(--space-12);
+    }
+
+    .learning-path-course-card {
+        padding: var(--space-16);
+    }
+
+    .learning-path-course-card h3 {
+        font: var(--font-h4);
+    }
+
+    .learning-path-course-card .button {
+        width: 100%;
+    }
+}
+
+/* Learning Path layout */
+
+/* Learning Path information cards */
+
+.learning-path-info-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: var(--space-24);
+    background: var(--color-background-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+}
+
+.learning-path-info-card h3 {
+    margin: 0;
+    font: var(--font-h4);
+    color: var(--color-text-primary);
+}
+
+.learning-path-info-card p {
+    margin: 0;
+    font: var(--font-body-small);
+    color: var(--color-text-secondary);
+}
+
+/* Tablet layout */
+
+@media (max-width: 1023px) {
+    .learning-path-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 639px) {
+
+    .learning-path-content,
+    .learning-path-main,
+    .learning-path-sidebar {
+        gap: var(--space-16);
+    }
+
+    .learning-path-info-card {
+        padding: var(--space-16);
+    }
+}
+
+/* Information card heading and icon */
+
+.learning-path-info-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+}
+
+.learning-path-info-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+/* Interest tags inside the information card */
+
+.learning-path-info-card .learning-path-tags span {
+    background: var(--color-background-brand-subtle);
+    color: var(--color-text-primary);
+}
