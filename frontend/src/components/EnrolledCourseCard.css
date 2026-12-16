@@ -1,0 +1,115 @@
+/* Enrolled course card */
+.enrolled-course-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    height: 100%;
+    padding: var(--space-24);
+    background: var(--color-background-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elevation-1);
+}
+
+.enrolled-course-card:hover {
+    box-shadow: var(--elevation-2);
+}
+
+/* Course chart illustration */
+.enrolled-course-chart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-16);
+    background: var(--color-background-brand-subtle);
+    border-radius: var(--radius-md);
+}
+
+.enrolled-course-chart img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Course information */
+.enrolled-course-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+    flex: 1;
+}
+
+.enrolled-course-title {
+    margin: 0;
+    font: var(--font-h3);
+}
+
+.enrolled-course-details {
+    margin: 0;
+    font: var(--font-body-small);
+    color: var(--color-text-secondary);
+}
+
+.enrolled-course-description {
+    margin: 0;
+    color: var(--color-text-secondary);
+}
+
+/* Course progress */
+.enrolled-course-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.enrolled-course-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-8);
+    font: var(--font-body-small);
+    color: var(--color-text-secondary);
+}
+
+.enrolled-course-status.completed {
+    color: var(--color-feedback-success-text);
+}
+
+.enrolled-course-progress progress {
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: var(--radius-full);
+    background: var(--color-progress-track);
+    overflow: hidden;
+}
+
+.enrolled-course-progress progress::-webkit-progress-bar {
+    background: var(--color-progress-track);
+    border-radius: var(--radius-full);
+}
+
+.enrolled-course-progress progress::-webkit-progress-value {
+    background: var(--color-progress-fill);
+    border-radius: var(--radius-full);
+}
+
+.enrolled-course-progress progress::-moz-progress-bar {
+    background: var(--color-progress-fill);
+    border-radius: var(--radius-full);
+}
+
+/* Full-width course button */
+.enrolled-course-card .button {
+    width: 100%;
+}
+
+/* Mobile layout */
+@media (max-width: 639px) {
+    .enrolled-course-card {
+        padding: var(--space-16);
+        gap: var(--space-16);
+    }
+}

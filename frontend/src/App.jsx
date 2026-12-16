@@ -9,6 +9,7 @@ import InterestsPage from "./pages/InterestsPage";
 import ComingSoon from "./pages/ComingSoon";
 import LessonCompletion from "./pages/LessonCompletion";
 import ProfilePage from "./pages/ProfilePage";
+import MyLearning from "./pages/MyLearning";
 
 // Use the colour mode the user chose on the profile page
 const savedTheme = localStorage.getItem("theme");
@@ -26,7 +27,7 @@ function getPage(path) {
   if (path === "/get-started/interests") return <InterestsPage />;
   if (path === "/login") return <LoginPage />;
   if (path === "/learning-path") return <ComingSoon title="Learning Path" />;
-  if (path === "/my-learning") return <ComingSoon title="My Learning" />;
+  if (path === "/my-learning") return <MyLearning />;
   if (path === "/profile") return <ProfilePage />;
 
   // "/courses/1/lessons/3/complete" becomes ["", "courses", "1", "lessons", "3", "complete"]

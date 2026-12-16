@@ -24,6 +24,7 @@ flowchart LR
 | `services/api.js` | All calls to the backend |
 | `styles/` | Colours, spacing and fonts from Figma, with light and dark mode |
 | `assets/icons/`, `public/icons/` | Icons exported from Figma |
+| `assets/charts/` | Static SVG chart illustrations exported from Figma and used on My Learning |
 
 ### Pages
 
@@ -35,6 +36,33 @@ flowchart LR
 | `/login` | Log in |
 | `/courses/:id/lessons/:lessonId/complete` | Lesson completion: "Great job!", progress and the next lesson |
 | `/profile` | My profile: name, email and colour mode |
+| `/my-learning` | My Learning: enrolled courses, learning statistics, progress, next lesson and course filtering |
+
+### My Learning
+
+The My Learning page (`MyLearning.jsx`) gives the user an overview of their enrolled courses, learning progress and next steps.
+
+The page uses existing API endpoints through `services/api.js`:
+
+- `GET /api/users/me` provides the user's name for the personalized welcome message.
+- `GET /api/my-learning` provides enrolled courses, completed and total lessons, and the next lesson.
+- `GET /api/courses` provides additional course information, such as descriptions and module counts.
+- `GET /api/courses/:id` provides the module information for the next lesson.
+- `DELETE /api/courses/:id/enrollment` allows the user to leave a course directly from My Learning.
+
+The frontend combines course information with learning progress. Statistics, progress percentages, course statuses and filter counts are calculated from the API data rather than hardcoded values.
+
+The next lesson section prioritizes a course that the user has already started. If no courses are in progress, it recommends the first enrolled course that has not been completed.
+
+The reusable `EnrolledCourseCard` component displays course information, a chart illustration, progress and a button linking to Course Details. Completed courses display a Review button.
+
+React state is used to manage course filtering and update the page after a successful course withdrawal. A confirmation dialog informs the user that leaving a course deletes its saved progress.
+
+The page includes loading, error and empty states. The recommendation banner adapts its message based on the user's learning progress and links to Learning Path.
+
+The layout is responsive across desktop, tablet and mobile and uses existing design tokens, components and light and dark mode styling. Chart illustrations are static SVG assets exported from Figma, not live data visualizations.
+
+No new dependencies, database tables or backend endpoints were required for this frontend implementation.
 
 ## Backend (`backend`)
 
@@ -57,9 +85,10 @@ flowchart LR
 | GET | `/api/my-learning` | The courses the user is enrolled in, with completed and total lessons and the next lesson |
 | GET | `/api/lessons/:id` | One lesson with its text, module, course and the ids of the previous and next lesson (`404` if it does not exist) |
 | POST | `/api/lessons/:id/completion` | Mark a lesson as completed for the test user (`201` first time, `200` if already completed) |
+| GET | `/api/users/me` | The test user's name and email |
 
 Server errors return `500` with a short message. The details are only logged on the server, so users never see them.
-| GET | `/api/users/me` | The test user's name and email |
+
 
 ## Database
 
@@ -90,6 +119,6 @@ erDiagram
 ## Not built yet
 
 - The Lesson reader page (the backend for lessons is done)
-- The My Learning and Learning Path pages (the backend for My Learning is done)
+- The Learning Path page
 - Real login
 - On My profile: learning preferences, account & security, and privacy & data
