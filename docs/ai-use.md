@@ -3,7 +3,7 @@
 We update this file when we use AI in new parts of the project.
 Last updated: 21 December 2026.
 
-We have used AI (Claude) in this project. This file explains where and how.
+We have used AI tools (Claude and ChatGPT) in this project. This file explains where and how.
 
 ## Before WR4
 
@@ -33,32 +33,74 @@ At WR4 we got feedback that the frontend had a lot of hard-coded content and was
 - The icons were exported from our own Figma file with AI.
 - `architecture.md` was made shorter with help from AI.
 
+## December: the last features
 
+- **Plan:** AI helped us make a plan that split the remaining features between the three of us, based on the Figma screens.
+- **Adele (progress, Lesson completion, My profile):** AI gave the code step by step and explained it. Adele typed it in, tested the endpoints in the terminal and the pages in the browser, and fixed the errors with help from AI when she was stuck.
+- **Pull requests and merge conflicts:** AI explained how to test the others' pull requests and how to solve merge conflicts. Adele solved them in VS Code.
 
-## Documentation and report
+Each of us wrote our own section below.
 
-- The READMEs, `architecture.md` and `decisions.md` were updated with drafts from AI. We checked them against the code and corrected them.
-- Project report: AI gave feedback on our drafts and suggested some corrections and formulations. AI also made the architecture figure. The text was written by us.
+### Sara: Keep growing (backend), 13 December 2026
 
+Tool: Claude (Anthropic)
 
-## What we did ourselves
+What Claude helped with:
+- Suggested code for the `path_position` column and for `GET /api/my-learning` (`myLearningRepository.js`, `myLearningController.js` and `routes/myLearning.js`)
+- Suggested drafts of the learning outcomes for five courses
+- Helped find and fix errors (a missing `countCompleted` and a file in the wrong folder)
 
-### Research and design
-- Interviews with three people and a think-aloud test on Codecademy (see chapter 2 of the report).
-- Adele designed the course catalogue, search results and Course Details.
-- Sara designed the Get started steps and the content for Highcharts Fundamentals.
-- Maja designed the remaining frames, Learn and practice, and renamed the Figma components to match the code.
-- Together we made the design system in Figma.
+What I did myself:
+- Typed the code myself and tested it in the browser
+- Read the learning outcomes and chose to use them
+- Updated `schema.sql`, `seed.js` and `server.js`
 
-### Decisions
-- No real login and one test user, so we store as little personal data as possible.
-- After WR4: keep the look of the site, but make the code simpler.
-- Prioritise the core flow: find, start and follow a course.
+### Maja: Learn and practice (backend), 13 December 2026
 
-### Code
-- Typed in the frontend files again after WR4, tested each step and fixed the errors.
-- Tested every pull request locally before it was merged.
-- Checked that the site looked and worked like before, and updated the documentation.
+Tool: Claude (Anthropic)
 
-### Process
-- Separate branches and pull requests that the others review.
+What Claude helped with:
+- Suggested the code for `GET /api/lessons/:id` (`lessonsRepository.js`, `lessonsController.js` and the new route in `routes/lessons.js`)
+- Suggested the format for the lesson text and how to add it in `seed.js`
+- Helped find and fix a missing bracket in `seed.js`
+
+What I did myself:
+- Added the code to the files and read through what each part does
+- Chose the lesson text from our Figma prototype
+- Tested the endpoint in the browser, including `400` and `404`
+
+### Sara: Keep growing (Learning Path frontend), 13–14 December 2026
+
+Tool: ChatGPT (OpenAI)
+
+How I used AI:
+
+I used ChatGPT as a learning and development support tool throughout the implementation of the Learning Path page. My goal was not only to implement a functional page, but also to develop my understanding of React, API integration, frontend logic and responsive development.
+
+Rather than simply copying and pasting generated code, I worked through the implementation step by step, carefully reviewing the suggested code, writing it myself and making an active effort to understand how and why it worked before moving on.
+
+What ChatGPT helped with:
+- Providing code suggestions, examples and technical explanations throughout the implementation
+- Explaining how to retrieve and combine data from existing API endpoints
+- Suggesting approaches to calculating course status, progress, total duration and course recommendations
+- Providing guidance on reusing existing components, icons and design tokens
+- Suggesting an approach to editing interests by reusing the existing onboarding page
+- Assisting with responsive CSS, troubleshooting and testing
+- Providing guidance on Git branch management and technical documentation
+
+What I did myself:
+- Used our existing Figma designs, design system and project requirements as the foundation for the implementation
+- Wrote and implemented the code in VS Code, working through smaller sections at a time
+- Carefully reviewed the suggested code and worked to understand its structure, logic and purpose
+- Made decisions about the layout, visual details and functionality based on our designs and existing codebase
+- Evaluated and adapted AI suggestions to maintain consistency with the team's technical architecture and coding practices
+- Compared the implemented page with our Figma designs and refined the styling
+- Manually tested the responsive layout on desktop, tablet and mobile, including light and dark mode
+- Tested course navigation, dynamic progress, course completion and interest editing
+- Verified that the existing onboarding flow remained functional
+- Tested the API integration through PowerShell and verified that changes in the backend were reflected correctly in the frontend
+- Checked the browser console for errors
+
+Reflection:
+
+Using AI as a development support tool allowed me to work through technical challenges while developing my own understanding of the implementation. I deliberately approached the process as a learning exercise rather than simply accepting generated
