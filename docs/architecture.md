@@ -91,7 +91,7 @@ erDiagram
 
 `ROLES` and `INTERESTS` are separate tables with the choices for Get started.
 `COURSES.path_position` is the order of the courses in Learning Path (1 to 6).
-`LESSONS.content` is the lesson text. Blocks are separated by an empty line, `## ` starts a heading, `~~~` goes before and after code, and `> ` starts the key takeaway.
+`LESSONS.content` is the lesson text. Blocks are separated by an empty line, `## ` starts a heading, `~~~` goes before and after code, `> ` starts the key takeaway, and `[chart]` on its own line shows the lesson's Highcharts chart.
 
 ## Privacy
 

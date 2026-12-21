@@ -22,15 +22,37 @@ The MVP is finished. It covers the core flow: **find, start and follow a course*
 
 ### Not built
 - Real login and user accounts. One seeded test user is used instead (`docs/decisions.md`, ADR 006)
+- Hands-on exercises (designed in Figma). The exercise lessons are shown as normal reading lessons
+- Lesson content: only 1 of 38 lessons has full text ("Configuring Axes and Series"); the rest show "Lesson content coming soon."
+- Prerequisites on the course page and chart previews outside the lessons
 - Insights page for Highsoft
 - Account and privacy settings on the profile page
 - Automated tests
 
 ## Tech stack
-- **Frontend:** React, Vite, CSS, Highcharts (`highcharts-react-official`)
+- **Frontend:** React, Vite, CSS, Highcharts
 - **Backend:** Node.js, Express, CORS
 - **Database:** SQLite through `better-sqlite3`
 - **Version control:** Git and GitHub
+
+## Architecture
+
+The app has three parts: a React frontend, an Express REST API and a SQLite database. The frontend makes all calls to the backend through `frontend/src/services/api.js`. The backend is split into `routes/` (which URL), `controllers/` (checks the input and chooses the status code) and `data/` (all SQL). See `docs/architecture.md` for the pages, endpoints and database tables.
+
+### Data flow: completing a lesson
+1. The user completes a lesson, and the frontend sends `POST /api/lessons/:id/completion`.
+2. The controller checks that the id is valid (`400`) and that the lesson exists (`404`).
+3. The data layer saves the lesson in `lesson_progress` with `INSERT OR IGNORE`, so it is never saved twice (`201` first time, `200` after that).
+4. The course page, Lesson completion and My Learning read the progress from the same table.
+
+### Key technical decisions
+- One test user instead of real login, so no passwords or unnecessary personal data are stored
+- Content (durations, learning outcomes, roles, interests) is stored in the database, not hard-coded in the frontend
+- Leaving a course deletes the progress in it, after the user confirms
+- Colours and spacing from Figma are CSS variables in `tokens.css`, which also gives light and dark mode
+- All SQL queries use parameters, which protects against SQL injection
+
+See `docs/decisions.md` for all decisions and why we made them.
 
 ## Project structure
 - `frontend/` – React application (see `frontend/README.md`)

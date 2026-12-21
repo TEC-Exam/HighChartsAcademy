@@ -7,7 +7,7 @@ The frontend is the user interface of the course portal. Users can find a course
 - React
 - Vite
 - CSS
-- Highcharts (`highcharts` and `highcharts-react-official`) for the charts in the lessons
+- Highcharts (`highcharts` with the accessibility module) for the charts in the lessons
 
 ## Folder structure
 - `src/App.jsx` – chooses which page to show based on the URL, and applies the saved theme

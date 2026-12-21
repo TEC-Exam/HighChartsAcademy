@@ -101,12 +101,12 @@ If we change a decision, we update it here.
 
 ## 014 – Lesson content as plain text in the database
 
-**Decision:** Each lesson's text is stored in `LESSONS.content` with a few simple marks: `## ` for headings, `~~~` around code and `> ` for the key takeaway. The Lesson reader turns these into HTML.
+**Decision:** Each lesson's text is stored in `LESSONS.content` with a few simple marks: `## ` for headings, `~~~` around code, `> ` for the key takeaway and `[chart]` for the chart. The Lesson reader turns these into HTML.
 **Why:** The content is in the database like the rest of the courses, and we did not need an editor or a Markdown library.
 **Downside:** Only these few formats are supported.
 
 ## 015 – Highcharts only in the lessons
 
 **Decision:** The lessons show a real Highcharts chart. My Learning uses static chart images, and the other pages have no chart preview, although the Figma design has one on most screens.
-**Why:** [Fill in, e.g.: we prioritised the core flow within the time we had.]
+**Why:** A real chart is most useful in the lesson, where the user learns how the chart is built from the code next to it. On the other pages the charts are only previews, so static images exported from Figma were enough. This kept the code simpler and let us use our time on the core flow: find, start and follow a course.
 **Downside:** Some screens look different from the Figma design.

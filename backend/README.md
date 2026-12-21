@@ -16,7 +16,7 @@ The backend is an Express server. It reads and saves data in a SQLite database a
 - `controllers/` – handle each request: check the input, choose the status code and handle errors
 - `data/` – everything that has to do with the database:
   - `db.js` – opens the database, turns on foreign keys, creates the tables and adds sample data the first time
-  - `schema.sql` – the tables: `courses`, `modules`, `lessons`, `users`, `enrollments` and `lesson_progress`
+  - `schema.sql` – the tables: `courses`, `learning_outcomes`, `modules`, `lessons`, `users`, `enrollments`, `lesson_progress`, `roles` and `interests`
   - `seed.js` – sample data: the courses from the Figma design with modules and lessons, the roles and interests for Get started, and one test user (Markus Larsen)
   - `coursesRepository.js` – SQL queries for courses, modules and lessons in a course
   - `enrollmentsRepository.js` – SQL queries for enrolling in and leaving a course
@@ -56,7 +56,7 @@ node server.js
 ### Lessons and progress
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| GET | /api/lessons/:id | One lesson with its content. `404` if it does not exist |
+| GET | /api/lessons/:id | One lesson with its content. `400` if the id is not a positive number, `404` if it does not exist |
 | POST | /api/lessons/:id/completion | Marks the lesson as completed for the test user. `201` the first time, `200` if it was already completed. `400` for an invalid id, `404` if the lesson does not exist |
 | GET | /api/my-learning | The test user's enrolled courses with progress and next lesson |
 
