@@ -103,7 +103,10 @@ erDiagram
 ## Not built yet
 
 - Real login and user accounts
+- Hands-on exercises (designed in Figma, not built). The exercise lessons exist in the course structure, but are shown as normal reading lessons
+- Prerequisites on the course page (designed in Figma, not built)
+- Lesson content: only 1 of 38 lessons has full text ("Configuring Axes and Series" in Highcharts Fundamentals). The other lessons show "Lesson content coming soon."
+- Chart previews outside the lessons (designed in Figma on most screens; My Learning uses static chart images)
 - An insights page for Highsoft (the progress data is saved, so it can be built later)
-- On My profile: learning preferences, account & security, and privacy & data
-- Highcharts charts outside the lessons (My Learning uses static chart images)
+- On My profile: editing name and email, account & security, and privacy & data
 - Automated tests
