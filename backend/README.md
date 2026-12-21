@@ -1,7 +1,7 @@
 # Backend – Highcharts Academy
 
 ## Role
-The backend is an Express server that reads course data from a SQLite database and sends it as JSON to the frontend.
+The backend is an Express server. It reads and saves data in a SQLite database and sends it as JSON to the frontend.
 
 ## Tech stack
 - Node.js
@@ -11,15 +11,20 @@ The backend is an Express server that reads course data from a SQLite database a
 
 ## Folder structure
 - `server.js` – starts the server and connects the routes
-- `routes/` – defines the API endpoints (URLs and HTTP methods)
-- `controllers/` – handles each request and response, including status codes and errors
+- `config.js` – `TEST_USER_ID`, the seeded test user every request acts as (ADR 006)
+- `routes/` – the API endpoints (URLs and HTTP methods)
+- `controllers/` – handle each request: check the input, choose the status code and handle errors
 - `data/` – everything that has to do with the database:
   - `db.js` – opens the database, turns on foreign keys, creates the tables and adds sample data the first time
-  - `schema.sql` – the tables: `courses`, `modules`, `lessons`, `users`, `enrollments` and `lesson_progress`
-  - `seed.js` – sample data: the six courses from the Figma design with modules and lessons, plus one test user
-  - `coursesRepository.js` – all SQL queries for courses
-  - `enrollmentsRepository.js` – all SQL queries for enrollments
-- `config.js` – `TEST_USER_ID`, the seeded test user every request acts as until real login exists (ADR 006)
+  - `schema.sql` – the tables: `courses`, `learning_outcomes`, `modules`, `lessons`, `users`, `enrollments`, `lesson_progress`, `roles` and `interests`
+  - `seed.js` – sample data: the courses from the Figma design with modules and lessons, the roles and interests for Get started, and one test user (Markus Larsen)
+  - `coursesRepository.js` – SQL queries for courses, modules and lessons in a course
+  - `enrollmentsRepository.js` – SQL queries for enrolling in and leaving a course
+  - `lessonsRepository.js` – SQL queries for one lesson and its content
+  - `progressRepository.js` – SQL queries for completed lessons
+  - `myLearningRepository.js` – SQL queries for the My Learning overview
+  - `onboardingRepository.js` – SQL queries for the roles and interests in Get started
+  - `usersRepository.js` – SQL queries for the test user
 
 ## Getting started
 ```bash
@@ -28,8 +33,6 @@ npm install
 node server.js
 ```
 The server runs at http://localhost:3000
-
-`npm install` is required the first time, and again whenever `package.json` changes, because the database library (`better-sqlite3`) must be installed.
 
 The database file `data/academy.db` is created automatically the first time the server starts. It is listed in `.gitignore`, so it is never pushed to GitHub.
 
@@ -41,26 +44,27 @@ node server.js
 ```
 
 ## API endpoints
+
+### Courses
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| GET | /api/courses | Returns all courses as JSON, including `moduleCount` |
-| GET | /api/courses/:id | Returns one course with its modules, lessons and `enrolled: true/false`. `400` if the id is not a positive number, `404` if the course does not exist |
-| POST | /api/courses/:id/enrollment | Enrolls the test user in the course. `201` the first time, `200` if already enrolled |
-| DELETE | /api/courses/:id/enrollment | The test user leaves the course; their progress in that course is deleted. `204` |
+| GET | /api/courses | All courses |
+| GET | /api/courses/:id | One course with its modules and lessons. Each lesson has `completed: true/false`, and the course has `enrolled: true/false`. `400` if the id is not a positive number, `404` if the course does not exist |
+| POST | /api/courses/:id/enrollment | Enrolls the test user. `201` the first time, `200` if already enrolled |
+| DELETE | /api/courses/:id/enrollment | The test user leaves the course, and their progress in it is deleted (decision 010). `204` |
 
-Example response:
-```json
-[
-  {
-    "id": 1,
-    "title": "Highcharts Fundamentals",
-    "description": "Build your first interactive chart and learn the core options.",
-    "level": "Beginner",
-    "topic": "Chart basics",
-    "duration": "1h 30m"
-  }
-]
-```
+### Lessons and progress
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | /api/lessons/:id | One lesson with its content. `400` if the id is not a positive number, `404` if it does not exist |
+| POST | /api/lessons/:id/completion | Marks the lesson as completed for the test user. `201` the first time, `200` if it was already completed. `400` for an invalid id, `404` if the lesson does not exist |
+| GET | /api/my-learning | The test user's enrolled courses with progress and next lesson |
+
+### User and Get started
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | /api/users/me | Name and email of the test user |
+| GET | /api/onboarding | The roles and interests shown in Get started |
 
 Example response for `GET /api/courses/1` (shortened):
 ```json
@@ -68,14 +72,14 @@ Example response for `GET /api/courses/1` (shortened):
   "id": 1,
   "title": "Highcharts Fundamentals",
   "level": "Beginner",
-  "duration": "1h 30m",
+  "enrolled": true,
   "modules": [
     {
       "id": 1,
       "title": "Introduction to Highcharts",
       "position": 1,
       "lessons": [
-        { "id": 1, "title": "Welcome to Highcharts", "position": 1 }
+        { "id": 1, "title": "Welcome to Highcharts", "position": 1, "completed": true }
       ]
     }
   ]
@@ -85,12 +89,9 @@ Example response for `GET /api/courses/1` (shortened):
 If something goes wrong on the server, the endpoints return status `500` with a short error message, for example `{ "error": "Could not load courses" }`.
 
 ## Security and privacy
-- All SQL queries use parameters (`?`) instead of inserting values directly into the query text, which protects against SQL injection.
-- The database stores only the data the features need (name, email and role for users). There are no passwords in the MVP; a seeded test user is used instead of login (see `docs/decisions.md`, ADR 006).
+- All SQL queries use parameters (`?`) instead of inserting values directly into the query text. This protects against SQL injection.
+- The database stores only what the features need. There are no passwords: one seeded test user is used instead of login (ADR 006).
+- When a user leaves a course, their progress in it is deleted (decision 010).
 
 ## Relationship to the frontend
-The React frontend fetches course data from `GET /api/courses` and `GET /api/courses/:id` through `frontend/src/services/api.js`. CORS is enabled so the frontend on port 5173 can call the backend on port 3000. Both must run at the same time; if the backend is stopped, the course catalogue shows "Could not load courses."
-
-## Planned
-- Lesson progress: mark lessons as completed and show progress per course
-- Admin statistics for Highsoft
+The frontend calls all endpoints through `frontend/src/services/api.js`. CORS is enabled so the frontend on port 5173 can call the backend on port 3000. Both must run at the same time; if the backend is stopped, the pages show an error message such as "Could not load courses".

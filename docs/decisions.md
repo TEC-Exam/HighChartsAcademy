@@ -17,6 +17,9 @@ If we change a decision, we update it here.
 | 010 | Enroll and leave on the course page |
 | 011 | Get started choices only in the browser |
 | 012 | Simpler frontend after WR4 |
+| 013 | Progress saved per lesson |
+| 014 | Lesson content as plain text in the database |
+| 015 | Highcharts only in the lessons |
 
 ## 001 – React + Vite for the frontend
 
@@ -87,5 +90,23 @@ If we change a decision, we update it here.
 ## 012 – Simpler frontend after WR4
 
 **Decision:** The site looks and works the same, but the code is simpler. Small parts used only once are plain HTML in the page. Content that was hard-coded (durations, button texts, learning outcomes, roles and interests) is now in the database. Icons are files from Figma, and we use built-in HTML like `<details>` and `required`.
-**Why:** At WR4 we got feedback that the frontend had a lot of hard-coded content and was more advanced than we could explain. Some of it was made with AI (see `ai-bruk.md`).
+**Why:** At WR4 we got feedback that the frontend had a lot of hard-coded content and was more advanced than we could explain. Some of it was made with AI (see `ai-use.md`).
 **Downside:** It took time to rewrite, and some small details look slightly different from before.
+
+## 013 – Progress saved per lesson
+
+**Decision:** The table `lesson_progress` stores one row for each lesson the test user has completed. `POST /api/lessons/:id/completion` saves it with `INSERT OR IGNORE`. The course page, Lesson completion and My Learning count the progress from these rows.
+**Why:** One table gives all the pages the same numbers. Completing the same lesson twice does nothing, so the progress is never counted twice.
+**Downside:** We only know if a lesson is completed, not how far into it the user got.
+
+## 014 – Lesson content as plain text in the database
+
+**Decision:** Each lesson's text is stored in `LESSONS.content` with a few simple marks: `## ` for headings, `~~~` around code, `> ` for the key takeaway and `[chart]` for the chart. The Lesson reader turns these into HTML.
+**Why:** The content is in the database like the rest of the courses, and we did not need an editor or a Markdown library.
+**Downside:** Only these few formats are supported.
+
+## 015 – Highcharts only in the lessons
+
+**Decision:** The lessons show a real Highcharts chart. My Learning uses static chart images, and the other pages have no chart preview, although the Figma design has one on most screens.
+**Why:** A real chart is most useful in the lesson, where the user learns how the chart is built from the code next to it. On the other pages the charts are only previews, so static images exported from Figma were enough. This kept the code simpler and let us use our time on the core flow: find, start and follow a course.
+**Downside:** Some screens look different from the Figma design.
